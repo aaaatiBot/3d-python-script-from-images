@@ -188,6 +188,35 @@ def run(ref_path: Path, out_dir: Path, scale: int = 5) -> None:
         draw.line([s0, s1], fill=ink, width=int(3.6 * scale))
         draw.line([s0, s1], fill=(255, 255, 255), width=int(1.8 * scale))
 
+    # STRICT OUTER BOUNDARY LOCK:
+    # Clip the entire coloring-book interior strictly INSIDE the exact smooth ref.png
+    # silhouette, then stamp the exact continuous black outer boundary on top!
+    fg_hi = np.array(
+        Image.fromarray((fg.astype(np.uint8) * 255), "L")
+        .resize((W, H), Image.Resampling.BICUBIC)
+        .filter(ImageFilter.GaussianBlur(1.4))
+    ) > 128
+    # Keep upper bouquet locked to exact fg_hi boundary; preserve silky vase below y=174
+    fg_pad = np.pad(fg_hi, 2, mode="constant")
+    er_hi = np.ones_like(fg_hi)
+    dil_hi = np.zeros_like(fg_hi)
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            if dx * dx + dy * dy <= 5:
+                sub = fg_pad[2 + dy : 2 + dy + H, 2 + dx : 2 + dx + W]
+                er_hi &= sub
+                dil_hi |= sub
+    upper_outer_border = np.logical_and(dil_hi, ~er_hi)
+    upper_outer_border[int(174 * scale) :, :] = False
+
+    c_arr = np.array(canvas)
+    # Erase any petal/stroke that poked outside the exact PNG upper boundary
+    outside_upper = np.logical_and(~fg_hi, np.arange(H)[:, None] < int(174 * scale))
+    c_arr[outside_upper] = 255
+    # Stamp exact continuous black outer boundary along the bouquet edge
+    c_arr[upper_outer_border] = ink
+    canvas = Image.fromarray(c_arr, "RGB")
+
     svg.append("</svg>")
     (out_dir / "coloring_book_vase.svg").write_text("\n".join(svg), encoding="utf-8")
     canvas.save(out_dir / "coloring_book_vase.png")
