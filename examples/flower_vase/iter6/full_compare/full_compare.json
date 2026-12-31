@@ -1,0 +1,97 @@
+{
+  "canvas_size": 768,
+  "status": "WARN",
+  "mask_iou": 0.7542,
+  "ssim": 0.829,
+  "mean_delta_e": 26.99,
+  "p95_delta_e": 70.61,
+  "mse": 924.52,
+  "psnr_db": 18.47,
+  "edge_match": 0.1445,
+  "top_failing_subregions": [
+    {
+      "cell": [
+        2,
+        0
+      ],
+      "bbox_px": [
+        384,
+        0,
+        576,
+        192
+      ],
+      "fg_fraction": 0.3621,
+      "mean_delta_e": 52.23
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "bbox_px": [
+        384,
+        192,
+        576,
+        384
+      ],
+      "fg_fraction": 0.2452,
+      "mean_delta_e": 40.38
+    },
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "bbox_px": [
+        192,
+        0,
+        384,
+        192
+      ],
+      "fg_fraction": 0.3618,
+      "mean_delta_e": 34.49
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "bbox_px": [
+        192,
+        192,
+        384,
+        384
+      ],
+      "fg_fraction": 0.4071,
+      "mean_delta_e": 29.39
+    },
+    {
+      "cell": [
+        2,
+        3
+      ],
+      "bbox_px": [
+        384,
+        576,
+        576,
+        768
+      ],
+      "fg_fraction": 0.2364,
+      "mean_delta_e": 19.13
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "bbox_px": [
+        192,
+        384,
+        384,
+        576
+      ],
+      "fg_fraction": 0.4783,
+      "mean_delta_e": 14.94
+    }
+  ]
+}

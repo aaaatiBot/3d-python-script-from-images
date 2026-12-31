@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "mask_iou": 0.99289,
+  "ssim": 0.99392,
+  "pct_pixels_delta_e_le_3": 99.502,
+  "mean_delta_e": 0.154,
+  "fg_mean_delta_e": 0.295,
+  "white_corners_ok": true,
+  "thresholds": {
+    "mask_iou": 0.985,
+    "ssim": 0.98,
+    "pct_pixels_delta_e_le_3": 98.0,
+    "white_corners_min_rgb": 252
+  }
+}
