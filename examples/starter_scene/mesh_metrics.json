@@ -1,0 +1,28 @@
+{
+  "asset_name": "starter_bamboo_bundle",
+  "mesh_count": 5,
+  "total_vertices": 2968,
+  "total_faces": 2890,
+  "bbox_min": [
+    -0.2315,
+    -0.2549,
+    -0.0042
+  ],
+  "bbox_max": [
+    0.2339,
+    0.222,
+    1.8033
+  ],
+  "dimensions": {
+    "x": 0.4654,
+    "y": 0.4769,
+    "z": 1.8076
+  },
+  "center": [
+    0.0012,
+    -0.0164,
+    0.8996
+  ],
+  "depth_ratio": 0.2638,
+  "is_flat_plane": false
+}
