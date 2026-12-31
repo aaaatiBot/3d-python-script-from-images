@@ -148,13 +148,61 @@ def run(ref_path: Path, out_dir: Path, upscale: int = 4, bg_tol: int = 20) -> No
     detail_bridged = erode(dilate(detail_hints, r=2), r=2)
     detail_skel = zhang_suen_thin(detail_bridged, max_iter=16)
 
-    # Compose two-weight pen-ink drawing (bold border + crisp primary + fine petal/detail strokes)
+    # Compose silky-smooth two-weight pen-ink drawing
     combined_hints = primary_hints | detail_hints
     drawing = np.full((H, W, 3), 255, dtype=np.uint8)
-    drawing[detail_skel] = [78, 82, 92]
-    drawing[primary_lines] = [20, 24, 30]
-    drawing[outer_border] = [8, 10, 14]
-    Image.fromarray(drawing, "RGB").save(out_dir / "connected_hint_lines.png")
+    drawing[detail_skel] = [68, 72, 82]
+    drawing[primary_lines] = [18, 22, 28]
+    # Keep upper bouquet outer border directly from smooth mask; replace lower vase with silky curve!
+    y_vase_split = int(round(174 * upscale))
+    upper_border = outer_border.copy()
+    upper_border[y_vase_split:, :] = False
+    drawing[upper_border] = [8, 10, 14]
+
+    draw_im = Image.fromarray(drawing, "RGB")
+    # Antialias slightly then gently sharpen ink strokes for steady-hand pen smoothness
+    draw_im = draw_im.filter(ImageFilter.GaussianBlur(radius=0.55))
+    d_arr = np.array(draw_im, dtype=np.float32)
+    d_arr = np.clip((d_arr - 210.0) * 1.45 + 210.0, 0.0, 255.0).astype(np.uint8)
+    draw_im = Image.fromarray(d_arr, "RGB")
+
+    # Draw ultra-smooth vase silhouette curve directly from ref.png rows (zero stair-steps!)
+    pen = ImageDraw.Draw(draw_im)
+    v_ys, v_ls, v_rs = [], [], []
+    for y in range(174, rh):
+        xs = np.where(fg[y])[0]
+        if len(xs) >= 4:
+            v_ys.append(float(y))
+            v_ls.append(float(xs[0]))
+            v_rs.append(float(xs[-1] + 1))
+    if len(v_ys) >= 6:
+        def gauss_smooth_1d(vals: list[float], sigma: float = 2.4) -> list[float]:
+            a = np.array(vals, dtype=np.float32)
+            rad = int(round(sigma * 3))
+            kx = np.arange(-rad, rad + 1, dtype=np.float32)
+            k = np.exp(-0.5 * (kx / sigma) ** 2)
+            k /= k.sum()
+            padded = np.pad(a, rad, mode="edge")
+            return [float(np.dot(padded[i : i + len(k)], k)) for i in range(len(a))]
+
+        sl = gauss_smooth_1d(v_ls, sigma=2.6)
+        sr = gauss_smooth_1d(v_rs, sigma=2.6)
+        l_pts = [(x * upscale, y * upscale) for x, y in zip(sl, v_ys)]
+        r_pts = [(x * upscale, y * upscale) for x, y in zip(sr, v_ys)]
+        vase_poly = l_pts + list(reversed(r_pts))
+        pen.polygon(vase_poly, fill=(255, 255, 255))
+        pen.line(vase_poly + [vase_poly[0]], fill=(10, 12, 16), width=max(3, upscale), joint="curve")
+        # Clean rim oval + subtle mouth opening ellipse
+        rcx = 0.5 * (l_pts[0][0] + r_pts[0][0])
+        rcy = l_pts[0][1]
+        rrx = 0.5 * (r_pts[0][0] - l_pts[0][0])
+        rry = 3.6 * upscale
+        pen.ellipse([rcx - rrx, rcy - rry, rcx + rrx, rcy + rry], fill=(255, 255, 255), outline=(10, 12, 16), width=max(2, upscale - 1))
+        irx, iry = rrx * 0.62, 2.0 * upscale
+        pen.ellipse([rcx - irx, rcy - iry, rcx + irx, rcy + iry], fill=(255, 255, 255), outline=(28, 32, 38), width=max(2, upscale - 2))
+
+    drawing = np.array(draw_im)
+    draw_im.save(out_dir / "connected_hint_lines.png")
 
     # Build red hints visualization for side-by-side proof
     hint_vis = np.full((H, W, 3), 255, dtype=np.uint8)
