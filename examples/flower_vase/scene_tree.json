@@ -1,0 +1,94 @@
+{
+  "source_image": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\ref.png",
+  "root": {
+    "id": "root",
+    "depth": 0,
+    "bbox_px": [
+      29,
+      0,
+      134,
+      372
+    ],
+    "size_px": [
+      105,
+      372
+    ],
+    "fg_ratio": 0.6316,
+    "color_std": 53.78,
+    "crop_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\crops\\quadtree\\root.png",
+    "children": [
+      {
+        "id": "root_nw",
+        "depth": 1,
+        "bbox_px": [
+          29,
+          0,
+          81,
+          186
+        ],
+        "size_px": [
+          52,
+          186
+        ],
+        "fg_ratio": 0.6227,
+        "color_std": 61.88,
+        "crop_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\crops\\quadtree\\root_nw.png",
+        "children": []
+      },
+      {
+        "id": "root_ne",
+        "depth": 1,
+        "bbox_px": [
+          81,
+          0,
+          134,
+          186
+        ],
+        "size_px": [
+          53,
+          186
+        ],
+        "fg_ratio": 0.5223,
+        "color_std": 77.36,
+        "crop_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\crops\\quadtree\\root_ne.png",
+        "children": []
+      },
+      {
+        "id": "root_sw",
+        "depth": 1,
+        "bbox_px": [
+          29,
+          186,
+          81,
+          372
+        ],
+        "size_px": [
+          52,
+          186
+        ],
+        "fg_ratio": 0.7142,
+        "color_std": 17.81,
+        "crop_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\crops\\quadtree\\root_sw.png",
+        "children": []
+      },
+      {
+        "id": "root_se",
+        "depth": 1,
+        "bbox_px": [
+          81,
+          186,
+          134,
+          372
+        ],
+        "size_px": [
+          53,
+          186
+        ],
+        "fg_ratio": 0.6684,
+        "color_std": 18.77,
+        "crop_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\crops\\quadtree\\root_se.png",
+        "children": []
+      }
+    ]
+  }
+}

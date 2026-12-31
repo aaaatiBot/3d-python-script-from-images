@@ -68,6 +68,37 @@ def make_surface_material(
     return mat
 
 
+def make_vertex_color_material(
+    name: str,
+    roughness: float = 0.52,
+    subsurface_weight: float = 0.18,
+    attr_name: str = "Col",
+):
+    """Create a velvety Principled BSDF material driven by per-blade vertex colors."""
+    import bpy
+
+    mat = bpy.data.materials.new(name=name)
+    if mat.node_tree is None:
+        mat.use_nodes = True
+    nt = mat.node_tree
+    nodes = nt.nodes
+    links = nt.links
+    bsdf = nodes.get("Principled BSDF")
+    if bsdf is None:
+        nodes.clear()
+        out = nodes.new("ShaderNodeOutputMaterial")
+        bsdf = nodes.new("ShaderNodeBsdfPrincipled")
+        links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    attr = nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = attr_name
+    links.new(attr.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = roughness
+    if "Subsurface Weight" in bsdf.inputs:
+        bsdf.inputs["Subsurface Weight"].default_value = subsurface_weight
+    return mat
+
+
 def setup_studio_lighting(
     scene,
     center=(0.0, 0.0, 0.5),

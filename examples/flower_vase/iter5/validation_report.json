@@ -1,0 +1,16 @@
+{
+  "status": "WARN",
+  "overall_score": 0.7509,
+  "silhouette_iou": 0.7672,
+  "ssim": 0.7116,
+  "mean_lab_delta_e": 23.55,
+  "color_score": 0.5719,
+  "luminance_similarity": 0.9981,
+  "depth_ratio": 0.2185,
+  "is_flat_plane": false,
+  "repair_hints": [
+    "Silhouette IoU=0.767 < 0.85: adjust profile r(z) curve, aspect ratio, or instance positions/scales.",
+    "SSIM=0.712 < 0.80: refine sub-part density, blade/petal count, curvature, or shadow contrast.",
+    "Mean Lab DeltaE=23.55 > 12: update sampled palette sRGB colors or roughness/specular response."
+  ]
+}
