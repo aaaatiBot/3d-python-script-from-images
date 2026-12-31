@@ -10,21 +10,15 @@ from __future__ import annotations
 import math
 
 
-def obovate_width_factor(u: float, tip_roundness: float = 0.85, base_width: float = 0.32, widest_u: float = 0.62) -> float:
-    """Smooth rounded/obovate width profile in [0, 1] along blade length u in [0, 1].
-
-    Unlike linear/sine-spiky cones, keeps generous width past the midpoint and rounds
-    smoothly into a soft elliptical arc at u -> 1.
-    """
+def obovate_width_factor(u: float, tip_roundness: float = 0.96, base_width: float = 0.36, widest_u: float = 0.68) -> float:
+    """Broad, soft-rounded obovate Gerbera strap-petal profile (zero sharp spikes!)."""
     u = max(0.0, min(1.0, u))
     if u <= widest_u:
         t = u / max(1e-6, widest_u)
-        # Smooth ease-out expansion from narrow base to broad shoulder
-        return base_width + (1.0 - base_width) * (1.0 - (1.0 - t) ** 1.8)
-    # Soft rounded tip arc (elliptical semicircle curve, never a sharp needle)
+        return base_width + (1.0 - base_width) * (1.0 - (1.0 - t) ** 1.65)
     t = (u - widest_u) / max(1e-6, 1.0 - widest_u)
-    exp = 0.42 + 0.25 * (1.0 - tip_roundness)  # lower exp = rounder/fuller tip
-    return max(0.18 * tip_roundness, (1.0 - t ** (1.0 / exp)) ** 0.55)
+    # Full semicircular rounded tip arc (never a pointy triangle)
+    return max(0.28 * tip_roundness, math.sqrt(max(0.0, 1.0 - t * t * (1.0 - 0.14 * (1.0 - tip_roundness)))))
 
 
 def append_rounded_bezier_blade(
@@ -77,17 +71,17 @@ def append_rounded_bezier_blade(
         for j in range(width_segs + 1):
             s = -1.0 + 2.0 * (j / float(width_segs))  # -1..+1 across width
             x = s * half_w
-            # Gentle concave cup across width
+            # Gentle concave cup + subtle longitudinal central crease/rib (Gerbera ligule anatomy)
             cup = cup_depth * (s * s) * math.sin(math.pi * (0.15 + 0.85 * u))
-            # Softly pillowed cross-section thickness (thinner near lateral edges)
-            edge_taper = 1.0 - 0.55 * (s * s)
+            center_crease = -cup_depth * 0.28 * math.cos(s * math.pi * 0.5) * math.sin(math.pi * u)
+            # Softly pillowed cross-section thickness (1-2mm real side-view thickness)
+            edge_taper = 1.0 - 0.48 * (s * s)
             ht = th * 0.5 * edge_taper
-            # Round the very last ring inward smoothly
             if i == length_segs:
-                ht *= 0.35
+                ht *= 0.40
 
-            p_top = rot_z @ (rot_tilt @ Vector((x, y, z_curve + cup + ht)))
-            p_bot = rot_z @ (rot_tilt @ Vector((x, y, z_curve + cup - ht)))
+            p_top = rot_z @ (rot_tilt @ Vector((x, y, z_curve + cup + center_crease + ht)))
+            p_bot = rot_z @ (rot_tilt @ Vector((x, y, z_curve + cup + center_crease - ht)))
             t_row.append(bm.verts.new(p_top))
             b_row.append(bm.verts.new(p_bot))
 

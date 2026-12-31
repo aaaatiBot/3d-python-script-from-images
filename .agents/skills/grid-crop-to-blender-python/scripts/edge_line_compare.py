@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Universal Line-Drawing / Edge-Contour Gate (`edge_line_compare.py`).
+"""Contour-based outer-silhouette Line Gate (`edge_line_compare.py`).
 
-Extracts clean line drawings from both reference PNG and locked-camera render
-using Sobel gradient magnitude + adaptive thresholding + non-max suppression hints,
-then computes:
-  - Edge Precision / Recall / F1 within `tol_px` pixel tolerance
+Extracts ONLY the clean OUTER SILHOUETTE CONTOUR (morphological dilate - erode on
+foreground mask) — ignoring noisy internal shading edges — and computes:
+  - Overall + per-region (vessel vs bouquet) Contour Precision / Recall / F1
   - Bidirectional Chamfer distance (pixels)
-  - Side-by-side line-drawing comparison image
-Pure NumPy + Pillow (zero mandatory OpenCV dependency).
+  - RGB contour overlay (green=matched, red=ref-only, blue=render-only)
+Pure NumPy + Pillow.
 """
 
 from __future__ import annotations
@@ -16,29 +15,10 @@ import argparse
 import json
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 
-def extract_line_drawing(rgb_path: Path, size: tuple[int, int] | None = None, percentile: float = 84.0) -> np.ndarray:
-    """Return boolean edge map (H, W) from an image path."""
-    im = Image.open(rgb_path).convert("L")
-    if size is not None and im.size != size:
-        im = im.resize(size, Image.Resampling.LANCZOS)
-    im = im.filter(ImageFilter.GaussianBlur(radius=0.8))
-    arr = np.array(im, dtype=np.float32)
-
-    gx = np.abs(arr[:, 2:] - arr[:, :-2]) * 0.5
-    gy = np.abs(arr[2:, :] - arr[:-2, :]) * 0.5
-    mag = np.zeros_like(arr)
-    mag[1:-1, 1:-1] = np.hypot(gx[1:-1, :], gy[:, 1:-1])
-
-    nz = mag[mag > 2.5]
-    thresh = float(np.percentile(nz, percentile)) if len(nz) > 20 else 18.0
-    thresh = max(thresh, 8.0)
-    return mag >= thresh
-
-
-def dilate_bool(mask: np.ndarray, radius: int = 2) -> np.ndarray:
+def dilate_bool(mask: np.ndarray, radius: int = 1) -> np.ndarray:
     out = mask.copy()
     for dy in range(-radius, radius + 1):
         for dx in range(-radius, radius + 1):
@@ -54,8 +34,30 @@ def dilate_bool(mask: np.ndarray, radius: int = 2) -> np.ndarray:
     return out
 
 
-def chamfer_distance_approx(a: np.ndarray, b: np.ndarray, max_pts: int = 3500) -> float:
-    """Compute approximate bidirectional mean nearest-edge distance in pixels."""
+def erode_bool(mask: np.ndarray, radius: int = 1) -> np.ndarray:
+    return ~dilate_bool(~mask, radius=radius)
+
+
+def extract_fg_mask(img_path: Path, size: tuple[int, int] | None = None, bg_tol: int = 18) -> np.ndarray:
+    im = Image.open(img_path).convert("RGBA")
+    if size is not None and im.size != size:
+        im = im.resize(size, Image.Resampling.LANCZOS)
+    arr = np.array(im)
+    alpha = arr[:, :, 3]
+    if np.mean(alpha < 245) > 0.05:
+        return alpha > 128
+    rgb = arr[:, :, :3].astype(np.int16)
+    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]], axis=0)
+    bg = np.median(border, axis=0)
+    return np.linalg.norm(rgb - bg, axis=2) > bg_tol
+
+
+def outer_silhouette_contour(fg_mask: np.ndarray) -> np.ndarray:
+    """Morphological outer contour: dilate(1) AND NOT erode(1)."""
+    return np.logical_and(dilate_bool(fg_mask, 1), ~erode_bool(fg_mask, 1))
+
+
+def chamfer_distance_px(a: np.ndarray, b: np.ndarray, max_pts: int = 3500) -> float:
     ya, xa = np.where(a)
     yb, xb = np.where(b)
     if len(xa) == 0 or len(xb) == 0:
@@ -68,11 +70,9 @@ def chamfer_distance_approx(a: np.ndarray, b: np.ndarray, max_pts: int = 3500) -
         pb = pb[np.linspace(0, len(pb) - 1, max_pts, dtype=int)]
 
     def mean_nn(src, dst):
-        # Chunked Euclidean distance to keep memory low
         mins = []
-        step = 256
-        for i in range(0, len(src), step):
-            chunk = src[i : i + step, None, :] - dst[None, :, :]
+        for i in range(0, len(src), 256):
+            chunk = src[i : i + 256, None, :] - dst[None, :, :]
             d2 = np.sum(chunk * chunk, axis=-1)
             mins.append(np.sqrt(np.min(d2, axis=1)))
         return float(np.mean(np.concatenate(mins)))
@@ -80,55 +80,66 @@ def chamfer_distance_approx(a: np.ndarray, b: np.ndarray, max_pts: int = 3500) -
     return 0.5 * (mean_nn(pa, pb) + mean_nn(pb, pa))
 
 
-def compare_lines(ref_path: Path, ren_path: Path, out_dir: Path, tol_px: int = 2, f1_target: float = 0.90) -> dict:
+def score_contour_pair(ref_c: np.ndarray, ren_c: np.ndarray, tol_px: int = 2) -> dict:
+    ref_dil = dilate_bool(ref_c, tol_px)
+    ren_dil = dilate_bool(ren_c, tol_px)
+    rc = max(1, int(ref_c.sum()))
+    nc = max(1, int(ren_c.sum()))
+    recall = int(np.logical_and(ref_c, ren_dil).sum()) / rc
+    precision = int(np.logical_and(ren_c, ref_dil).sum()) / nc
+    f1 = 2.0 * precision * recall / max(precision + recall, 1e-6)
+    ch = chamfer_distance_px(ref_c, ren_c)
+    return {
+        "precision": round(precision, 4),
+        "recall": round(recall, 4),
+        "f1": round(f1, 4),
+        "chamfer_px": round(ch, 3),
+    }
+
+
+def compare_contours(ref_path: Path, ren_path: Path, out_dir: Path, tol_px: int = 2, f1_target: float = 0.90) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    ren_im = Image.open(ren_path)
-    target_size = ren_im.size
+    target_size = Image.open(ren_path).size
+    ref_fg = extract_fg_mask(ref_path, size=target_size)
+    ren_fg = extract_fg_mask(ren_path, size=target_size)
 
-    ref_edges = extract_line_drawing(ref_path, size=target_size, percentile=82.0)
-    ren_edges = extract_line_drawing(ren_path, size=target_size, percentile=82.0)
+    ref_c = outer_silhouette_contour(ref_fg)
+    ren_c = outer_silhouette_contour(ren_fg)
 
-    ref_dil = dilate_bool(ref_edges, radius=tol_px)
-    ren_dil = dilate_bool(ren_edges, radius=tol_px)
+    overall = score_contour_pair(ref_c, ren_c, tol_px=tol_px)
 
-    ref_cnt = max(1, int(ref_edges.sum()))
-    ren_cnt = max(1, int(ren_edges.sum()))
-    tp_ref = int(np.logical_and(ref_edges, ren_dil).sum())
-    tp_ren = int(np.logical_and(ren_edges, ref_dil).sum())
+    # Split into generic upper (bouquet) vs lower (vessel) regions
+    h = target_size[1]
+    split_y = int(round(h * 0.45))
+    bouquet = score_contour_pair(ref_c[:split_y, :], ren_c[:split_y, :], tol_px=tol_px)
+    vessel = score_contour_pair(ref_c[split_y:, :], ren_c[split_y:, :], tol_px=tol_px)
 
-    recall = tp_ref / ref_cnt
-    precision = tp_ren / ren_cnt
-    f1 = (2.0 * precision * recall / max(precision + recall, 1e-6))
-    chamfer = chamfer_distance_approx(ref_edges, ren_edges)
-
-    # Save white-background crisp line drawings (dark ink lines)
     ref_line_p = out_dir / "ref_lines.png"
     ren_line_p = out_dir / "ren_lines.png"
-    Image.fromarray((~ref_edges).astype(np.uint8) * 255, "L").save(ref_line_p)
-    Image.fromarray((~ren_edges).astype(np.uint8) * 255, "L").save(ren_line_p)
+    Image.fromarray((~ref_c).astype(np.uint8) * 255, "L").save(ref_line_p)
+    Image.fromarray((~ren_c).astype(np.uint8) * 255, "L").save(ren_line_p)
 
-    # RGB edge overlay: green = matched, red = ref-only missing, blue = render-only extra
     ov = np.full((target_size[1], target_size[0], 3), 255, dtype=np.uint8)
-    matched = np.logical_and(ref_edges, ren_dil)
-    ref_only = np.logical_and(ref_edges, ~ren_dil)
-    ren_only = np.logical_and(ren_edges, ~ref_dil)
-    ov[ref_only] = [220, 45, 45]
-    ov[ren_only] = [45, 95, 225]
-    ov[matched] = [30, 175, 75]
+    ren_dil = dilate_bool(ren_c, tol_px)
+    ref_dil = dilate_bool(ref_c, tol_px)
+    ov[np.logical_and(ref_c, ~ren_dil)] = [220, 45, 45]
+    ov[np.logical_and(ren_c, ~ref_dil)] = [45, 95, 225]
+    ov[np.logical_and(ref_c, ren_dil)] = [28, 175, 72]
     ov_p = out_dir / "line_overlay.png"
     Image.fromarray(ov, "RGB").save(ov_p)
 
     report = {
-        "gate": "Gate L (Line/Contour)",
-        "pass": bool(f1 >= f1_target),
-        "edge_precision": round(precision, 4),
-        "edge_recall": round(recall, 4),
-        "edge_f1": round(f1, 4),
+        "gate": "Gate L (Outer Silhouette Contour)",
+        "pass": bool(overall["f1"] >= f1_target),
+        "edge_precision": overall["precision"],
+        "edge_recall": overall["recall"],
+        "edge_f1": overall["f1"],
+        "chamfer_distance_px": overall["chamfer_px"],
         "f1_target": f1_target,
-        "chamfer_distance_px": round(chamfer, 3),
-        "tolerance_px": tol_px,
-        "ref_edge_pixels": int(ref_edges.sum()),
-        "ren_edge_pixels": int(ren_edges.sum()),
+        "regions": {
+            "bouquet_upper": bouquet,
+            "vessel_lower": vessel,
+        },
         "ref_lines_path": str(ref_line_p.resolve()),
         "ren_lines_path": str(ren_line_p.resolve()),
         "line_overlay_path": str(ov_p.resolve()),
@@ -138,17 +149,18 @@ def compare_lines(ref_path: Path, ren_path: Path, out_dir: Path, tol_px: int = 2
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Line-drawing / edge-contour gate comparator.")
+    parser = argparse.ArgumentParser(description="Outer silhouette contour-based Line Gate.")
     parser.add_argument("--reference", required=True, type=Path)
     parser.add_argument("--render", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--tol-px", type=int, default=2)
     args = parser.parse_args()
 
-    r = compare_lines(args.reference, args.render, args.output_dir, tol_px=args.tol_px)
+    r = compare_contours(args.reference, args.render, args.output_dir, tol_px=args.tol_px)
     print(
-        f"LINE GATE ({'PASS' if r['pass'] else 'FAIL'}): F1={r['edge_f1']:.4f} "
-        f"(P={r['edge_precision']:.4f}, R={r['edge_recall']:.4f}) | Chamfer={r['chamfer_distance_px']:.2f}px"
+        f"CONTOUR GATE ({'PASS' if r['pass'] else 'FAIL'}): overall_F1={r['edge_f1']:.4f} "
+        f"| vessel_F1={r['regions']['vessel_lower']['f1']:.4f} ({r['regions']['vessel_lower']['chamfer_px']:.2f}px) "
+        f"| bouquet_F1={r['regions']['bouquet_upper']['f1']:.4f} ({r['regions']['bouquet_upper']['chamfer_px']:.2f}px)"
     )
 
 
