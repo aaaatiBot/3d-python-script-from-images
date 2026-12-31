@@ -51,3 +51,20 @@ Load `wireframe_config.json` verbatim so the approved wireframe **never shifts**
 - Render `000°`, `045°`, `090°`, `180°` proof sheet on pure white `#FFFFFF` (`Standard` view transform, `Look: None`, `Exposure: 0`).
 - Open the `.blend` file live on desktop in Blender (`Z → Material Preview` / `Rendered`, `Numpad 0` for front camera).
 - Commit and push all scripts, configs, `.blend` files, and proof sheets to GitHub.
+
+---
+
+## Step 6 — Object-Aware Cartoon Texture Overlay & Translucency Rendering
+
+Before texturing or rendering **any** PNG, answer **two questions**:
+
+1. **What objects are in the scene, and how many?**
+   - Example (cucumber vine): `cucumbers (2 mature + 1 baby)`, `leaves (5)`, `yellow blossoms (2)`, `main stem (1)`, `tendril (1)`.
+2. **What is each object's real surface texture & light behavior?**
+   - **Geometry-based stylized cartoon texture + black ink overlays (never flat noise):**
+     * **Solid / bumpy fruits** (e.g., cucumbers): small raised cartoon bumps/warts scattered organically along the body + subtle thin black ink ridge/bump curves.
+     * **Veined leaves:** overlay a crisp **black-ink radiating vein mesh** (central midrib + branching lateral veins) hugging the cupped 3D leaf surface.
+     * **Flowers / blossoms:** multi-petal layered blossoms with a smooth **warm-to-bright color gradient** + thin black ink petal borders.
+   - **Transparency & shadow response determines how each object renders:**
+     * **Opaque solids** (cucumbers, ceramic vases, wood, stone): `0%` translucency, **crisp harsh cel shadow** on the unlit side.
+     * **Thin / translucent objects** (leaves, flower petals, cloth): **soft subsurface/translucency** (`Subsurface Weight 0.45–0.65`, warm backlit tint) and **softer shadows** so light passes naturally through them.
