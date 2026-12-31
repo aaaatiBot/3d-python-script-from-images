@@ -109,35 +109,51 @@ def run(ref_path: Path, out_dir: Path, upscale: int = 4, bg_tol: int = 20) -> No
     # Exact outer boundary (bold solid continuous black line)
     outer_border = morph_boundary(fg_hi, r=2)
 
-    # Dark-area hints (red mask matching what user saw!)
+    # Multi-scale dark-area hints + fine petal creases + chroma overlap boundaries!
+    # 1. Fine scale (radius=3.5): captures individual petal grooves & overlapping tips
+    blur_fine = np.array(Image.fromarray(lum_hi.astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(radius=3.5)), dtype=np.float32)
+    fine_valleys = np.logical_and(fg_hi, (blur_fine - lum_hi) > 5.0)
+    # 2. Medium scale (radius=9.0): major crevices, stems, center rings
     blur_local = np.array(Image.fromarray(lum_hi.astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(radius=9.0)), dtype=np.float32)
-    # Dark valleys (petal crevices, dark centers, stem lines)
-    dark_valleys = np.logical_and(fg_hi, (blur_local - lum_hi) > 10.0)
-    # Absolute dark flower centers (rim contour of each dark center blob)
-    dark_centers = np.logical_and(fg_hi, lum_hi < 68.0)
+    dark_valleys = np.logical_and(fg_hi, (blur_local - lum_hi) > 7.5)
+    # 3. Absolute dark flower centers + inner vase mouth opening
+    dark_centers = np.logical_and(fg_hi, lum_hi < 72.0)
     center_edges = morph_boundary(dark_centers, r=2)
 
-    # Also detect color-change boundaries between overlapping different-colored flowers
-    blur_r = np.array(Image.fromarray(rgb_hi[..., 0], "L").filter(ImageFilter.GaussianBlur(radius=2.2)), dtype=np.float32)
-    blur_g = np.array(Image.fromarray(rgb_hi[..., 1], "L").filter(ImageFilter.GaussianBlur(radius=2.2)), dtype=np.float32)
-    blur_b = np.array(Image.fromarray(rgb_hi[..., 2], "L").filter(ImageFilter.GaussianBlur(radius=2.2)), dtype=np.float32)
-    grad_r = np.hypot(np.gradient(blur_r, axis=1), np.gradient(blur_r, axis=0))
-    grad_g = np.hypot(np.gradient(blur_g, axis=1), np.gradient(blur_g, axis=0))
-    grad_b = np.hypot(np.gradient(blur_b, axis=1), np.gradient(blur_b, axis=0))
-    chroma_edge = np.logical_and(fg_hi, np.maximum(np.maximum(grad_r, grad_g), grad_b) > 7.5)
+    # 4. Fine & medium luminance/color ridge boundaries (captures cream/white & yellow petals clearly!)
+    def multi_grad(channel_arr, rad, thresh):
+        b = np.array(Image.fromarray(channel_arr, "L").filter(ImageFilter.GaussianBlur(radius=rad)), dtype=np.float32)
+        return np.hypot(np.gradient(b, axis=1), np.gradient(b, axis=0)) > thresh
 
-    # Combine dark valley hints + center edges + color boundaries inside the silhouette
-    combined_hints = np.logical_and(erode(fg_hi, 1), dark_valleys | center_edges | chroma_edge)
-    # Close tiny gaps so strokes connect smoothly!
-    bridged = erode(dilate(combined_hints, r=2), r=2)
-    # Thin to clean, connected 1-2px pen lines (like drawing directly along the hints!)
-    skel = zhang_suen_thin(bridged, max_iter=18)
-    inner_lines = dilate(skel, r=1)
+    g_fine = (
+        multi_grad(rgb_hi[..., 0], 1.4, 4.8)
+        | multi_grad(rgb_hi[..., 1], 1.4, 4.8)
+        | multi_grad(rgb_hi[..., 2], 1.4, 4.8)
+    )
+    g_med = (
+        multi_grad(rgb_hi[..., 0], 3.0, 5.2)
+        | multi_grad(rgb_hi[..., 1], 3.0, 5.2)
+        | multi_grad(rgb_hi[..., 2], 3.0, 5.2)
+    )
+    chroma_edge = np.logical_and(fg_hi, g_fine | g_med)
 
-    # Compose final connected line drawing (black outer border + crisp connected dark inner strokes)
+    # Combine primary structure (medium valleys + center edges + medium color edges)
+    primary_hints = np.logical_and(erode(fg_hi, 1), dark_valleys | center_edges | (fg_hi & g_med))
+    primary_bridged = erode(dilate(primary_hints, r=3), r=2)
+    primary_skel = zhang_suen_thin(primary_bridged, max_iter=20)
+    primary_lines = dilate(primary_skel, r=1)
+
+    # Secondary fine detail lines (every petal crease, subtle vase rim/shading curve)
+    detail_hints = np.logical_and(erode(fg_hi, 1), fine_valleys | chroma_edge)
+    detail_bridged = erode(dilate(detail_hints, r=2), r=2)
+    detail_skel = zhang_suen_thin(detail_bridged, max_iter=16)
+
+    # Compose two-weight pen-ink drawing (bold border + crisp primary + fine petal/detail strokes)
+    combined_hints = primary_hints | detail_hints
     drawing = np.full((H, W, 3), 255, dtype=np.uint8)
-    drawing[inner_lines] = [28, 32, 38]
-    drawing[outer_border] = [10, 12, 16]
+    drawing[detail_skel] = [78, 82, 92]
+    drawing[primary_lines] = [20, 24, 30]
+    drawing[outer_border] = [8, 10, 14]
     Image.fromarray(drawing, "RGB").save(out_dir / "connected_hint_lines.png")
 
     # Build red hints visualization for side-by-side proof
