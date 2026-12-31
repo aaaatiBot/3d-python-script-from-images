@@ -6,7 +6,7 @@
   "proportions": {
     "vase_height_ratio": 0.56,
     "bouquet_height_ratio": 0.44,
-    "vase_color_hex": "#CEC6B1",
+    "vase_color_hex": "#CEC1A6",
     "vase_interior_hex": "#2F2A22",
     "stem_color_hex": "#455E22",
     "calyx_color_hex": "#4D6828"
@@ -26,8 +26,8 @@
       "world_xyz": [0.025, -0.020, 1.88],
       "rot_xyz_deg": [48.0, 5.0, -6.0],
       "scale": 0.96,
-      "petal_hex": "#FFE618",
-      "petal_base_hex": "#DF9F08",
+      "petal_hex": "#FFF022",
+      "petal_base_hex": "#E6A806",
       "center_hex": "#1B110C",
       "center_rim_hex": "#5C3C14"
     },
@@ -37,8 +37,8 @@
       "world_xyz": [0.155, 0.085, 1.74],
       "rot_xyz_deg": [68.0, -16.0, -20.0],
       "scale": 0.88,
-      "petal_hex": "#7A0D32",
-      "petal_base_hex": "#45051B",
+      "petal_hex": "#8A1038",
+      "petal_base_hex": "#52061E",
       "center_hex": "#9DA030",
       "center_rim_hex": "#5C5E18"
     },
@@ -48,8 +48,8 @@
       "world_xyz": [-0.075, -0.045, 1.67],
       "rot_xyz_deg": [74.0, 12.0, 14.0],
       "scale": 0.92,
-      "petal_hex": "#F5A6C8",
-      "petal_base_hex": "#D46E9A",
+      "petal_hex": "#FCAFCF",
+      "petal_base_hex": "#DF78A4",
       "center_hex": "#22110E",
       "center_rim_hex": "#592B24"
     },
@@ -59,8 +59,8 @@
       "world_xyz": [0.128, 0.055, 1.52],
       "rot_xyz_deg": [78.0, -12.0, -16.0],
       "scale": 0.88,
-      "petal_hex": "#C21409",
-      "petal_base_hex": "#750702",
+      "petal_hex": "#D6180B",
+      "petal_base_hex": "#880802",
       "center_hex": "#3D2A14",
       "center_rim_hex": "#725222"
     },
@@ -81,8 +81,8 @@
       "world_xyz": [-0.018, -0.092, 1.25],
       "rot_xyz_deg": [76.0, 10.0, 12.0],
       "scale": 0.90,
-      "petal_hex": "#F5C2A4",
-      "petal_base_hex": "#D6887E",
+      "petal_hex": "#FBCDB0",
+      "petal_base_hex": "#E09284",
       "center_hex": "#201110",
       "center_rim_hex": "#663234",
       "halo_hex": "#DC7F86"

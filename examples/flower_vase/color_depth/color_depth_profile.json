@@ -1,0 +1,78 @@
+{
+  "source_image": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\ref.png",
+  "shading_to_depth_map": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\color_depth\\shading_to_depth_map.png",
+  "lower_vessel_overall": {
+    "median_hex": "#B9AD94",
+    "dark_crevice_hex": "#B3A78D",
+    "bright_highlight_hex": "#CBC1A7",
+    "mean_luminance": 0.6892,
+    "contrast_std": 0.0621
+  },
+  "upper_cluster_overall": {
+    "median_hex": "#DEAA85",
+    "dark_crevice_hex": "#6E1516",
+    "bright_highlight_hex": "#EEE4D4",
+    "mean_luminance": 0.6019,
+    "contrast_std": 0.2704
+  },
+  "zones": {
+    "lower_vessel_body": {
+      "median_hex": "#BAAE94",
+      "dark_crevice_hex": "#B4A88E",
+      "bright_highlight_hex": "#CBC1A7",
+      "mean_luminance": 0.6947,
+      "contrast_std": 0.0379
+    },
+    "lower_vessel_neck_rim": {
+      "median_hex": "#B2A68B",
+      "dark_crevice_hex": "#515620",
+      "bright_highlight_hex": "#CDC2A8",
+      "mean_luminance": 0.6114,
+      "contrast_std": 0.1706
+    },
+    "upper_zone_1": {
+      "median_hex": "#E8BD1B",
+      "dark_crevice_hex": "#6C1C25",
+      "bright_highlight_hex": "#F0DB7D",
+      "mean_luminance": 0.6466,
+      "contrast_std": 0.2292
+    },
+    "upper_zone_2": {
+      "median_hex": "#742C2E",
+      "dark_crevice_hex": "#4F0D17",
+      "bright_highlight_hex": "#E7C5C3",
+      "mean_luminance": 0.3591,
+      "contrast_std": 0.2617
+    },
+    "upper_zone_3": {
+      "median_hex": "#E19CA6",
+      "dark_crevice_hex": "#A44A4F",
+      "bright_highlight_hex": "#EDDDD7",
+      "mean_luminance": 0.641,
+      "contrast_std": 0.1954
+    },
+    "upper_zone_4": {
+      "median_hex": "#B2291F",
+      "dark_crevice_hex": "#82130F",
+      "bright_highlight_hex": "#EAE1CF",
+      "mean_luminance": 0.4317,
+      "contrast_std": 0.2832
+    },
+    "upper_zone_5": {
+      "median_hex": "#E5D6BE",
+      "dark_crevice_hex": "#A55C30",
+      "bright_highlight_hex": "#F0EBDF",
+      "mean_luminance": 0.7594,
+      "contrast_std": 0.2091
+    },
+    "upper_zone_6": {
+      "median_hex": "#E7BA9B",
+      "dark_crevice_hex": "#6B6335",
+      "bright_highlight_hex": "#F0E2CE",
+      "mean_luminance": 0.6924,
+      "contrast_std": 0.2065
+    }
+  },
+  "recommended_ao_strength": 0.42,
+  "recommended_vessel_roughness": 0.56
+}

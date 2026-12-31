@@ -1,0 +1,15 @@
+{
+  "gate": "Gate L (Line/Contour)",
+  "pass": false,
+  "edge_precision": 0.4483,
+  "edge_recall": 0.3474,
+  "edge_f1": 0.3914,
+  "f1_target": 0.9,
+  "chamfer_distance_px": 8.151,
+  "tolerance_px": 2,
+  "ref_edge_pixels": 7577,
+  "ren_edge_pixels": 5909,
+  "ref_lines_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\seig_v2\\line_gate\\ref_lines.png",
+  "ren_lines_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\seig_v2\\line_gate\\ren_lines.png",
+  "line_overlay_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\seig_v2\\line_gate\\line_overlay.png"
+}

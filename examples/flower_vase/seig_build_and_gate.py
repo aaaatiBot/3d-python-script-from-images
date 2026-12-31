@@ -158,7 +158,7 @@ bg_cam.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
 bg_cam.inputs["Strength"].default_value = 1.0
 bg_lit = wnt.nodes.new("ShaderNodeBackground")
 bg_lit.inputs["Color"].default_value = (1.0, 0.99, 0.97, 1.0)
-bg_lit.inputs["Strength"].default_value = 0.28
+bg_lit.inputs["Strength"].default_value = 0.42
 mix_w = wnt.nodes.new("ShaderNodeMixShader")
 wnt.links.new(lp.outputs["Is Camera Ray"], mix_w.inputs["Fac"])
 wnt.links.new(bg_lit.outputs["Background"], mix_w.inputs[1])
@@ -176,9 +176,9 @@ def add_area(name, loc, energy, size, target):
     o.rotation_euler = (Vector(target) - o.location).to_track_quat('-Z', 'Y').to_euler()
     return o
 
-add_area("Key", (-1.5, -3.2, 2.6), 72.0, 2.8, (cx, 0.0, 1.0))
-add_area("Fill", (2.0, -2.6, 1.5), 34.0, 3.2, (cx, 0.0, 1.0))
-add_area("Back", (0.2, 3.4, 2.0), 38.0, 3.0, (cx, 0.0, 1.0))
+add_area("Key", (-1.5, -3.2, 2.6), 92.0, 2.8, (cx, 0.0, 1.0))
+add_area("Fill", (2.0, -2.6, 1.5), 48.0, 3.2, (cx, 0.0, 1.0))
+add_area("Back", (0.2, 3.4, 2.0), 42.0, 3.0, (cx, 0.0, 1.0))
 
 ref_img = bpy.data.images.load(ref_white_path)
 ref_img.pack()
