@@ -1,0 +1,53 @@
+{
+  "stage": "Step 4 \u2014 Textured Exact Step 3 Wireframe (Geometry Locked)",
+  "light_scale": 1.22,
+  "colors_used": {
+    "vase_body_hex": "#BBAF97",
+    "stem_hex": "#4B6328",
+    "flowers": {
+      "yellow": {
+        "tip_hex": "#FFE728",
+        "base_hex": "#E2A60A",
+        "center_hex": "#1B110D",
+        "rim_hex": "#5C3C14"
+      },
+      "burgundy": {
+        "tip_hex": "#7D0E33",
+        "base_hex": "#46051C",
+        "center_hex": "#9E9F34",
+        "rim_hex": "#66681B"
+      },
+      "pink": {
+        "tip_hex": "#F5A8C8",
+        "base_hex": "#D4709B",
+        "center_hex": "#22110E",
+        "rim_hex": "#5E3028"
+      },
+      "red": {
+        "tip_hex": "#C8180A",
+        "base_hex": "#780702",
+        "center_hex": "#3B2914",
+        "rim_hex": "#725222"
+      },
+      "white": {
+        "tip_hex": "#F2EFE7",
+        "base_hex": "#D6D0C2",
+        "center_hex": "#B4AD42",
+        "rim_hex": "#7E7928"
+      },
+      "peach": {
+        "tip_hex": "#F5C2A4",
+        "base_hex": "#D8897E",
+        "center_hex": "#201110",
+        "rim_hex": "#6A3434"
+      }
+    }
+  },
+  "pixel_color_metrics": {
+    "mean_delta_e_all": 14.46,
+    "mean_delta_e_overlap_fg": 18.97,
+    "pct_overlap_de_le_5": 23.14,
+    "pct_overlap_de_le_10": 51.16,
+    "mask_iou": 0.569
+  }
+}
