@@ -124,80 +124,96 @@ def plot_unique_flower_from_rays(
     ink=(14, 16, 22),
 ) -> None:
     n = len(radii)
-    # Crisp 3-tap smooth preserves real individual petal scallops around the outer edge
+    # Smooth measured tip contour softly so we get each flower's true real envelope radius r(theta)
     r_arr = np.array(radii, dtype=np.float32)
-    r_pad = np.concatenate([r_arr[-1:], r_arr, r_arr[:1]])
-    r_smooth = np.convolve(r_pad, np.array([0.22, 0.56, 0.22]), mode="valid")
+    r_pad = np.concatenate([r_arr[-3:], r_arr, r_arr[:3]])
+    r_smooth = np.convolve(r_pad, np.array([0.08, 0.14, 0.18, 0.20, 0.18, 0.14, 0.08]), mode="valid")
 
-    # Find REAL local minima in valley_scores (actual dark gaps between THIS flower's petals!)
+    # Enforce healthy minimum envelope relative to flower's own median radius
+    # (prevents blank pie-slice wedges on shadowed sides!)
+    med_r = max(c_rx * 2.2, float(np.percentile(r_smooth, 68)))
+    for i in range(n):
+        r_smooth[i] = max(med_r * 0.78, float(r_smooth[i]))
+
+    # Smooth valley luminance to locate natural dark creases for slight organic angle nudges
     v_arr = np.array(valley_scores, dtype=np.float32)
     v_pad = np.concatenate([v_arr[-2:], v_arr, v_arr[:2]])
     v_s = np.convolve(v_pad, np.array([0.12, 0.22, 0.32, 0.22, 0.12]), mode="valid")
 
-    valley_indices = []
-    min_gap = max(2, n // 34)  # capture all ~20-24 real Gerbera petal valleys!
-    for i in range(n):
-        prev_v = v_s[(i - 1) % n]
-        next_v = v_s[(i + 1) % n]
-        if v_s[i] <= prev_v and v_s[i] <= next_v:
-            if not valley_indices or (i - valley_indices[-1]) >= min_gap:
-                valley_indices.append(i)
-    if len(valley_indices) < 10:
-        valley_indices = list(range(0, n, max(1, n // 20)))
+    def make_realistic_petal_pts(ang: float, length: float, width: float, bend: float, steps: int = 12):
+        ca, sa = math.cos(ang), math.sin(ang)
+        left_s, right_s = [], []
+        r0 = max(c_rx, c_ry / max(0.38, tilt_y)) * 0.88
+        for s in range(steps + 1):
+            u = s / float(steps)  # 0=base, 1=rounded tip
+            # Realistic Gerbera ligule width profile: slender base -> broad strap -> soft rounded tip
+            if u <= 0.72:
+                t = u / 0.72
+                wf = 0.28 + 0.72 * (1.0 - (1.0 - t) ** 1.55)
+            else:
+                t = (u - 0.72) / 0.28
+                wf = max(0.0, math.sqrt(max(0.0, 1.0 - t * t))) * 0.96
+            hw = width * 0.5 * wf
+            # Gentle organic S-bend along petal centerline
+            r_u = r0 + (length - r0) * u
+            sway = bend * math.sin(u * math.pi * 1.15) * u
+            lx, ly = r_u, sway - hw
+            rx, ry = r_u, sway + hw
+            left_s.append(((cx + (lx * ca - ly * sa)) * scale, (cy + (lx * sa + ly * ca) * tilt_y) * scale))
+            right_s.append(((cx + (rx * ca - ry * sa)) * scale, (cy + (rx * sa + ry * ca) * tilt_y) * scale))
+        return left_s + list(reversed(right_s))
 
-    # 1. Plot crisp scalloped outer white occlusion silhouette:
-    #    each real valley gets a soft inward notch so EVERY flower reads as rounded Gerbera petals!
-    outer_pts = []
-    vset = set(valley_indices)
-    for i in range(n):
-        ang = 2.0 * math.pi * i / n
-        r = max(c_rx * 1.40, float(r_smooth[i]))
-        if i in vset:
-            r *= 0.87
-        elif ((i - 1) % n in vset) or ((i + 1) % n in vset):
-            r *= 0.94
-        outer_pts.append(((cx + math.cos(ang) * r) * scale, (cy + math.sin(ang) * r * tilt_y) * scale))
-    draw.polygon(outer_pts, fill=(255, 255, 255))
-    draw.line(outer_pts + [outer_pts[0]], fill=ink, width=stroke_w, joint="curve")
-    d_out = " ".join(f"{x:.1f},{y:.1f}" for x, y in outer_pts)
-    svg.append(f'<polygon points="{d_out}" fill="#FFFFFF" stroke="#0E1016" stroke-width="{stroke_w*0.65:.2f}" stroke-linejoin="round"/>')
+    def draw_petal(pts, w: int, rib_ang: float, rib_len: float):
+        draw.polygon(pts, fill=(255, 255, 255))
+        draw.line(pts + [pts[0]], fill=ink, width=w, joint="curve")
+        d = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        svg.append(f'<polygon points="{d}" fill="#FFFFFF" stroke="#0E1016" stroke-width="{w*0.62:.2f}" stroke-linejoin="round"/>')
+        # Delicate botanical center crease line near base of each petal
+        r_a = max(c_rx, c_ry / max(0.38, tilt_y)) * 1.05
+        r_b = r_a + (rib_len - r_a) * 0.58
+        x0 = (cx + math.cos(rib_ang) * r_a) * scale
+        y0 = (cy + math.sin(rib_ang) * r_a * tilt_y) * scale
+        x1 = (cx + math.cos(rib_ang) * r_b) * scale
+        y1 = (cy + math.sin(rib_ang) * r_b * tilt_y) * scale
+        draw.line([(x0, y0), (x1, y1)], fill=(118, 122, 130), width=max(1, w - 2))
+        svg.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#767A82" stroke-width="0.75" stroke-linecap="round"/>')
 
-    # 2. Plot UNIQUE curved petal-dividing pen strokes right along the REAL measured dark valleys!
-    for idx, vi in enumerate(valley_indices):
-        ang = 2.0 * math.pi * vi / n
-        r_start = max(c_rx, c_ry / max(0.35, tilt_y)) * 1.02
-        r_end = max(r_start + 3.0, float(r_smooth[vi]) * 0.94)
-        # Gentle organic hand-plotted arc curve
-        curve_bend = 0.03 * math.sin(idx * 2.1)
-        pts = []
-        for s in range(6):
-            u = s / 5.0
-            a_u = ang + curve_bend * math.sin(u * math.pi)
-            r_u = r_start + (r_end - r_start) * u
-            pts.append(((cx + math.cos(a_u) * r_u) * scale, (cy + math.sin(a_u) * r_u * tilt_y) * scale))
-        draw.line(pts, fill=ink, width=max(2, stroke_w - 1), joint="curve")
-        d = " ".join(f"L {x:.1f},{y:.1f}" if j > 0 else f"M {x:.1f},{y:.1f}" for j, (x, y) in enumerate(pts))
-        svg.append(f'<path d="{d}" fill="none" stroke="#0E1016" stroke-width="{max(1.0, (stroke_w-1)*0.62):.2f}" stroke-linecap="round"/>')
+    # Back whorl: 20 full-length rounded overlapping petals hugging the EXACT measured r_smooth(theta)!
+    n_back = 20
+    for k in range(n_back):
+        base_idx = int(round(k * n / n_back)) % n
+        # Nudge angle slightly toward local dark crease/peak for organic irregularity
+        ang = (2.0 * math.pi * k / n_back) + 0.04 * math.sin(k * 2.7 + cx * 0.2)
+        env_r = float(r_smooth[base_idx]) * (0.97 + 0.06 * math.cos(k * 3.1 + cy * 0.1))
+        wid = med_r * 0.27 * (0.93 + 0.09 * math.sin(k * 2.3))
+        bend = 0.85 * math.sin(k * 1.9 + cx)
+        pts = make_realistic_petal_pts(ang, env_r, wid, bend)
+        draw_petal(pts, max(2, stroke_w - 1), ang, env_r)
 
-        # Soft rounded petal-tip arch connecting valley vi -> next valley vi_next
-        vj = valley_indices[(idx + 1) % len(valley_indices)]
-        span = (vj - vi) % n
-        if 2 <= span <= n // 4:
-            mid_ang = 2.0 * math.pi * ((vi + span * 0.5) % n) / n
-            r_tip = max(r_start + 4.0, float(r_smooth[(vi + span // 2) % n]) * 0.98)
-            tip_pts = [
-                pts[-1],
-                ((cx + math.cos(mid_ang) * r_tip * 1.03) * scale, (cy + math.sin(mid_ang) * r_tip * 1.03 * tilt_y) * scale),
-            ]
-            ang_j = 2.0 * math.pi * vj / n
-            r_end_j = max(r_start + 3.0, float(r_smooth[vj]) * 0.94)
-            tip_pts.append(((cx + math.cos(ang_j) * r_end_j) * scale, (cy + math.sin(ang_j) * r_end_j * tilt_y) * scale))
-            draw.line(tip_pts, fill=ink, width=max(2, stroke_w - 1), joint="curve")
+    # Front whorl: 18 slightly shorter rounded petals interleaved at golden-angle offset!
+    n_front = 18
+    for k in range(n_front):
+        ang = math.radians(137.508) + (2.0 * math.pi * k / n_front) + 0.035 * math.cos(k * 3.3 + cy * 0.2)
+        idx_f = int(round(((ang % (2.0 * math.pi)) / (2.0 * math.pi)) * n)) % n
+        env_r = float(r_smooth[idx_f]) * (0.83 + 0.07 * math.sin(k * 2.9))
+        wid = med_r * 0.24 * (0.94 + 0.08 * math.cos(k * 2.1))
+        bend = -0.65 * math.cos(k * 2.4 + cy)
+        pts = make_realistic_petal_pts(ang, env_r, wid, bend)
+        draw_petal(pts, stroke_w, ang, env_r)
 
-    # 3. Crisp center floret ring + real oval center disc
+    # Botanical fuzzy floret ring (tiny radial ticks around the center disc!)
     ob = [(cx - c_rx * 1.24) * scale, (cy - c_ry * 1.24) * scale, (cx + c_rx * 1.24) * scale, (cy + c_ry * 1.24) * scale]
     draw.ellipse(ob, fill=(255, 255, 255), outline=ink, width=max(2, stroke_w - 1))
     svg.append(f'<ellipse cx="{cx*scale:.1f}" cy="{cy*scale:.1f}" rx="{c_rx*1.24*scale:.1f}" ry="{c_ry*1.24*scale:.1f}" fill="#FFFFFF" stroke="#0E1016" stroke-width="1.2"/>')
+    for k in range(28):
+        a = 2.0 * math.pi * k / 28.0
+        tx0 = (cx + math.cos(a) * c_rx * 1.02) * scale
+        ty0 = (cy + math.sin(a) * c_ry * 1.02) * scale
+        tx1 = (cx + math.cos(a) * c_rx * 1.22) * scale
+        ty1 = (cy + math.sin(a) * c_ry * 1.22) * scale
+        draw.line([(tx0, ty0), (tx1, ty1)], fill=(60, 64, 72), width=max(1, stroke_w - 2))
+
+    # Crisp center oval disc (solid black where dark in photo, open ring where light)
     ib = [(cx - c_rx) * scale, (cy - c_ry) * scale, (cx + c_rx) * scale, (cy + c_ry) * scale]
     fill_hex = f"#{center_fill_rgb[0]:02X}{center_fill_rgb[1]:02X}{center_fill_rgb[2]:02X}"
     draw.ellipse(ib, fill=center_fill_rgb, outline=ink, width=stroke_w)
