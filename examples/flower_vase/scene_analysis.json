@@ -1,0 +1,380 @@
+{
+  "schema_version": "1.0",
+  "asset_name": "flower_vase",
+  "source_image": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\ref.png",
+  "mask_image": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\flower_vase_mask.png",
+  "crop_image": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\flower_vase_crop.png",
+  "layout": "single_object",
+  "image_size": {
+    "width": 142,
+    "height": 372
+  },
+  "bbox": {
+    "x0": 29,
+    "y0": 0,
+    "x1": 133,
+    "y1": 371,
+    "width": 105,
+    "height": 372
+  },
+  "aspect_ratio_w_over_h": 0.2823,
+  "fill_ratio": 0.6342,
+  "symmetry": {
+    "full_x": 0.7991,
+    "lower_half_x": 0.9278,
+    "upper_half_x": 0.6659
+  },
+  "lighting": {
+    "estimated_direction": "mid_left",
+    "luminance_offset_xy": [
+      -0.0229,
+      0.0198
+    ],
+    "azimuth_deg": 3.7,
+    "elevation_deg": 36.2
+  },
+  "palette_full": [
+    {
+      "hex": "#B4A88F",
+      "rgb": [
+        180,
+        168,
+        143
+      ],
+      "srgb_norm": [
+        0.7059,
+        0.6588,
+        0.5608
+      ],
+      "ratio": 0.2075
+    },
+    {
+      "hex": "#BAAF97",
+      "rgb": [
+        186,
+        175,
+        151
+      ],
+      "srgb_norm": [
+        0.7294,
+        0.6863,
+        0.5922
+      ],
+      "ratio": 0.1863
+    },
+    {
+      "hex": "#EADDB7",
+      "rgb": [
+        234,
+        221,
+        183
+      ],
+      "srgb_norm": [
+        0.9176,
+        0.8667,
+        0.7176
+      ],
+      "ratio": 0.141
+    },
+    {
+      "hex": "#711F1F",
+      "rgb": [
+        113,
+        31,
+        31
+      ],
+      "srgb_norm": [
+        0.4431,
+        0.1216,
+        0.1216
+      ],
+      "ratio": 0.1255
+    },
+    {
+      "hex": "#C9B496",
+      "rgb": [
+        201,
+        180,
+        150
+      ],
+      "srgb_norm": [
+        0.7882,
+        0.7059,
+        0.5882
+      ],
+      "ratio": 0.1133
+    },
+    {
+      "hex": "#BE8C79",
+      "rgb": [
+        190,
+        140,
+        121
+      ],
+      "srgb_norm": [
+        0.7451,
+        0.549,
+        0.4745
+      ],
+      "ratio": 0.0962
+    },
+    {
+      "hex": "#D7C393",
+      "rgb": [
+        215,
+        195,
+        147
+      ],
+      "srgb_norm": [
+        0.8431,
+        0.7647,
+        0.5765
+      ],
+      "ratio": 0.0678
+    },
+    {
+      "hex": "#BBAA91",
+      "rgb": [
+        187,
+        170,
+        145
+      ],
+      "srgb_norm": [
+        0.7333,
+        0.6667,
+        0.5686
+      ],
+      "ratio": 0.0624
+    }
+  ],
+  "palette_lower": [
+    {
+      "hex": "#B6AA91",
+      "rgb": [
+        182,
+        170,
+        145
+      ],
+      "srgb_norm": [
+        0.7137,
+        0.6667,
+        0.5686
+      ],
+      "ratio": 0.4499
+    },
+    {
+      "hex": "#BBAF97",
+      "rgb": [
+        187,
+        175,
+        151
+      ],
+      "srgb_norm": [
+        0.7333,
+        0.6863,
+        0.5922
+      ],
+      "ratio": 0.336
+    },
+    {
+      "hex": "#C8BEA7",
+      "rgb": [
+        200,
+        190,
+        167
+      ],
+      "srgb_norm": [
+        0.7843,
+        0.7451,
+        0.6549
+      ],
+      "ratio": 0.1928
+    },
+    {
+      "hex": "#A69A83",
+      "rgb": [
+        166,
+        154,
+        131
+      ],
+      "srgb_norm": [
+        0.651,
+        0.6039,
+        0.5137
+      ],
+      "ratio": 0.0214
+    }
+  ],
+  "palette_upper": [
+    {
+      "hex": "#6F1B1C",
+      "rgb": [
+        111,
+        27,
+        28
+      ],
+      "srgb_norm": [
+        0.4353,
+        0.1059,
+        0.1098
+      ],
+      "ratio": 0.2647
+    },
+    {
+      "hex": "#EDE4D7",
+      "rgb": [
+        237,
+        228,
+        215
+      ],
+      "srgb_norm": [
+        0.9294,
+        0.8941,
+        0.8431
+      ],
+      "ratio": 0.2164
+    },
+    {
+      "hex": "#CFBB98",
+      "rgb": [
+        207,
+        187,
+        152
+      ],
+      "srgb_norm": [
+        0.8118,
+        0.7333,
+        0.5961
+      ],
+      "ratio": 0.188
+    },
+    {
+      "hex": "#BD8472",
+      "rgb": [
+        189,
+        132,
+        114
+      ],
+      "srgb_norm": [
+        0.7412,
+        0.5176,
+        0.4471
+      ],
+      "ratio": 0.1604
+    },
+    {
+      "hex": "#EDBE69",
+      "rgb": [
+        237,
+        190,
+        105
+      ],
+      "srgb_norm": [
+        0.9294,
+        0.7451,
+        0.4118
+      ],
+      "ratio": 0.115
+    },
+    {
+      "hex": "#EBD794",
+      "rgb": [
+        235,
+        215,
+        148
+      ],
+      "srgb_norm": [
+        0.9216,
+        0.8431,
+        0.5804
+      ],
+      "ratio": 0.0556
+    }
+  ],
+  "lower_half_profile_rz": [
+    [
+      0.0,
+      0.0188
+    ],
+    [
+      0.0526,
+      0.1532
+    ],
+    [
+      0.1053,
+      0.164
+    ],
+    [
+      0.1579,
+      0.1747
+    ],
+    [
+      0.2105,
+      0.1801
+    ],
+    [
+      0.2632,
+      0.1882
+    ],
+    [
+      0.3158,
+      0.1935
+    ],
+    [
+      0.3684,
+      0.2043
+    ],
+    [
+      0.4211,
+      0.2097
+    ],
+    [
+      0.4737,
+      0.2151
+    ],
+    [
+      0.5263,
+      0.2177
+    ],
+    [
+      0.5789,
+      0.2231
+    ],
+    [
+      0.6316,
+      0.2285
+    ],
+    [
+      0.6842,
+      0.2339
+    ],
+    [
+      0.7368,
+      0.2339
+    ],
+    [
+      0.7895,
+      0.2339
+    ],
+    [
+      0.8421,
+      0.2204
+    ],
+    [
+      0.8947,
+      0.1962
+    ],
+    [
+      0.9474,
+      0.1532
+    ],
+    [
+      1.0,
+      0.1183
+    ]
+  ],
+  "triage_hints": {
+    "lower_is_rotational_candidate": true,
+    "upper_has_chromatic_clusters": true
+  }
+}

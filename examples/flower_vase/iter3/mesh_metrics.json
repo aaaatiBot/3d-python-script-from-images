@@ -1,0 +1,28 @@
+{
+  "asset_name": "flower_vase",
+  "mesh_count": 13,
+  "total_vertices": 16964,
+  "total_faces": 16050,
+  "bbox_min": [
+    -0.2947,
+    -0.2294,
+    0.0
+  ],
+  "bbox_max": [
+    0.4162,
+    0.2294,
+    2.1163
+  ],
+  "dimensions": {
+    "x": 0.711,
+    "y": 0.4588,
+    "z": 2.1163
+  },
+  "center": [
+    0.0608,
+    0.0,
+    1.0581
+  ],
+  "depth_ratio": 0.2168,
+  "is_flat_plane": false
+}

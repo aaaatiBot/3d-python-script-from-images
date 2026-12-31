@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "asset_name": "flower_vase",
+  "layout": "single_object",
+  "lighting": {
+    "estimated_direction": "mid_left",
+    "azimuth_deg": -24.0,
+    "elevation_deg": 38.0
+  },
+  "root": {
+    "id": "root",
+    "node_type": "assembly",
+    "triage_class": "composite",
+    "bbox_norm": [0.0, 0.0, 1.0, 1.0],
+    "children": [
+      {
+        "id": "lower_vessel",
+        "node_type": "atomic_part",
+        "triage_class": "rotational_lathe",
+        "symmetry_x": 0.9278,
+        "generator": "lathe_revolve",
+        "reason": "High bilateral symmetry (0.928 >= 0.80) and smooth monotonic/curved width profile r(z).",
+        "material": {
+          "hex": "#C8BEA7",
+          "finish": "satin_ceramic",
+          "roughness": 0.34,
+          "coat_weight": 0.25
+        }
+      },
+      {
+        "id": "connecting_stems",
+        "node_type": "instanced_assembly",
+        "triage_class": "tubular_sweep",
+        "generator": "sweep_curve",
+        "reason": "Slender curved vertical connectors emerging from the recessed opening of lower_vessel.",
+        "instance_count": 6,
+        "material": {
+          "hex": "#4B6328",
+          "finish": "foliage_matte",
+          "roughness": 0.62
+        }
+      },
+      {
+        "id": "upper_radial_cluster",
+        "node_type": "instanced_assembly",
+        "triage_class": "radial_array",
+        "generator": "radial_array",
+        "archetype_id": "radial_disc_A",
+        "reason": "6 repeating multi-ring radial-petal discs with distinct color overrides and front/side tilts.",
+        "instances": [
+          { "id": "radial_01_top_yellow", "centroid_norm": [0.54, 0.04], "scale": 1.08, "tilt_x_deg": -52.0, "color_override": "#F6D00A", "center_hex": "#241914" },
+          { "id": "radial_02_upper_right_burgundy", "centroid_norm": [0.76, 0.11], "scale": 0.98, "tilt_x_deg": -72.0, "color_override": "#5B0A24", "center_hex": "#9C9E32" },
+          { "id": "radial_03_upper_left_pink", "centroid_norm": [0.40, 0.14], "scale": 1.05, "tilt_x_deg": -78.0, "color_override": "#F0A0C0", "center_hex": "#2A1614" },
+          { "id": "radial_04_mid_right_red", "centroid_norm": [0.70, 0.22], "scale": 1.00, "tilt_x_deg": -82.0, "color_override": "#A81108", "center_hex": "#3B2814" },
+          { "id": "radial_05_mid_left_white", "centroid_norm": [0.47, 0.25], "scale": 0.98, "tilt_x_deg": -86.0, "color_override": "#F2EFE8", "center_hex": "#BDB748" },
+          { "id": "radial_06_lower_left_peach", "centroid_norm": [0.48, 0.37], "scale": 1.02, "tilt_x_deg": -78.0, "color_override": "#F2BFA2", "center_hex": "#2A1516", "halo_hex": "#E08088" }
+        ]
+      }
+    ]
+  }
+}
