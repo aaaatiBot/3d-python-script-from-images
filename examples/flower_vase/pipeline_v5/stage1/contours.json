@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0",
+  "source_image": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\ref.png",
+  "size_px": [
+    142,
+    372
+  ],
+  "outer_contour_pixels": 2651,
+  "inner_structure_pixels": 1344,
+  "line_art_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\pipeline_v5\\stage1\\line_art_reference.png",
+  "overlay_path": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\pipeline_v5\\stage1\\line_art_overlay.png",
+  "outer_spans": [
+    {
+      "y_px": 0,
+      "x_left_px": 69,
+      "x_right_px": 100,
+      "width_px": 32,
+      "center_x_px": 84.5
+    },
+    {
+      "y_px": 9,
+      "x_left_px": 53,
+      "x_right_px": 105,
+      "width_px": 53,
+      "center_x_px": 79.0
+    },
+    {
+      "y_px": 19,
+      "x_left_px": 47,
+      "x_right_px": 108,
+      "width_px": 62,
+      "center_x_px": 77.5
+    },
+    {
+      "y_px": 28,
+      "x_left_px": 48,
+      "x_right_px": 122,
+      "width_px": 75,
+      "center_x_px": 85.0
+    },
+    {
+      "y_px": 38,
+      "x_left_px": 40,
+      "x_right_px": 130,
+      "width_px": 91,
+      "center_x_px": 85.0
+    },
+    {
+      "y_px": 47,
+      "x_left_px": 33,
+      "x_right_px": 133,
+      "width_px": 101,
+      "center_x_px": 83.0
+    },
+    {
+      "y_px": 57,
+      "x_left_px": 30,
+      "x_right_px": 126,
+      "width_px": 97,
+      "center_x_px": 78.0
+    },
+    {
+      "y_px": 66,
+      "x_left_px": 33,
+      "x_right_px": 118,
+      "width_px": 86,
+      "center_x_px": 75.5
+    },
+    {
+      "y_px": 76,
+      "x_left_px": 48,
+      "x_right_px": 128,
+      "width_px": 81,
+      "center_x_px": 88.0
+    },
+    {
+      "y_px": 85,
+      "x_left_px": 46,
+      "x_right_px": 128,
+      "width_px": 83,
+      "center_x_px": 87.0
+    },
+    {
+      "y_px": 95,
+      "x_left_px": 45,
+      "x_right_px": 122,
+      "width_px": 78,
+      "center_x_px": 83.5
+    },
+    {
+      "y_px": 104,
+      "x_left_px": 48,
+      "x_right_px": 97,
+      "width_px": 50,
+      "center_x_px": 72.5
+    },
+    {
+      "y_px": 114,
+      "x_left_px": 54,
+      "x_right_px": 96,
+      "width_px": 43,
+      "center_x_px": 75.0
+    },
+    {
+      "y_px": 123,
+      "x_left_px": 51,
+      "x_right_px": 98,
+      "width_px": 48,
+      "center_x_px": 74.5
+    },
+    {
+      "y_px": 133,
+      "x_left_px": 45,
+      "x_right_px": 97,
+      "width_px": 53,
+      "center_x_px": 71.0
+    },
+    {
+      "y_px": 142,
+      "x_left_px": 42,
+      "x_right_px": 94,
+      "width_px": 53,
+      "center_x_px": 68.0
+    },
+    {
+      "y_px": 152,
+      "x_left_px": 45,
+      "x_right_px": 93,
+      "width_px": 49,
+      "center_x_px": 69.0
+    },
+    {
+      "y_px": 161,
+      "x_left_px": 64,
+      "x_right_px": 93,
+      "width_px": 30,
+      "center_x_px": 78.5
+    },
+    {
+      "y_px": 171,
+      "x_left_px": 54,
+      "x_right_px": 107,
+      "width_px": 54,
+      "center_x_px": 80.5
+    },
+    {
+      "y_px": 180,
+      "x_left_px": 56,
+      "x_right_px": 105,
+      "width_px": 50,
+      "center_x_px": 80.5
+    },
+    {
+      "y_px": 190,
+      "x_left_px": 58,
+      "x_right_px": 103,
+      "width_px": 46,
+      "center_x_px": 80.5
+    },
+    {
+      "y_px": 199,
+      "x_left_px": 48,
+      "x_right_px": 111,
+      "width_px": 64,
+      "center_x_px": 79.5
+    },
+    {
+      "y_px": 209,
+      "x_left_px": 41,
+      "x_right_px": 118,
+      "width_px": 78,
+      "center_x_px": 79.5
+    },
+    {
+      "y_px": 218,
+      "x_left_px": 39,
+      "x_right_px": 122,
+      "width_px": 84,
+      "center_x_px": 80.5
+    },
+    {
+      "y_px": 228,
+      "x_left_px": 37,
+      "x_right_px": 123,
+      "width_px": 87,
+      "center_x_px": 80.0
+    },
+    {
+      "y_px": 237,
+      "x_left_px": 37,
+      "x_right_px": 123,
+      "width_px": 87,
+      "center_x_px": 80.0
+    },
+    {
+      "y_px": 247,
+      "x_left_px": 37,
+      "x_right_px": 122,
+      "width_px": 86,
+      "center_x_px": 79.5
+    },
+    {
+      "y_px": 256,
+      "x_left_px": 38,
+      "x_right_px": 122,
+      "width_px": 85,
+      "center_x_px": 80.0
+    },
+    {
+      "y_px": 266,
+      "x_left_px": 39,
+      "x_right_px": 121,
+      "width_px": 83,
+      "center_x_px": 80.0
+    },
+    {
+      "y_px": 275,
+      "x_left_px": 40,
+      "x_right_px": 120,
+      "width_px": 81,
+      "center_x_px": 80.0
+    },
+    {
+      "y_px": 285,
+      "x_left_px": 40,
+      "x_right_px": 119,
+      "width_px": 80,
+      "center_x_px": 79.5
+    },
+    {
+      "y_px": 294,
+      "x_left_px": 41,
+      "x_right_px": 118,
+      "width_px": 78,
+      "center_x_px": 79.5
+    },
+    {
+      "y_px": 304,
+      "x_left_px": 43,
+      "x_right_px": 117,
+      "width_px": 75,
+      "center_x_px": 80.0
+    },
+    {
+      "y_px": 313,
+      "x_left_px": 44,
+      "x_right_px": 115,
+      "width_px": 72,
+      "center_x_px": 79.5
+    },
+    {
+      "y_px": 323,
+      "x_left_px": 45,
+      "x_right_px": 114,
+      "width_px": 70,
+      "center_x_px": 79.5
+    },
+    {
+      "y_px": 332,
+      "x_left_px": 46,
+      "x_right_px": 112,
+      "width_px": 67,
+      "center_x_px": 79.0
+    },
+    {
+      "y_px": 342,
+      "x_left_px": 47,
+      "x_right_px": 111,
+      "width_px": 65,
+      "center_x_px": 79.0
+    },
+    {
+      "y_px": 351,
+      "x_left_px": 49,
+      "x_right_px": 109,
+      "width_px": 61,
+      "center_x_px": 79.0
+    },
+    {
+      "y_px": 361,
+      "x_left_px": 51,
+      "x_right_px": 107,
+      "width_px": 57,
+      "center_x_px": 79.0
+    },
+    {
+      "y_px": 371,
+      "x_left_px": 65,
+      "x_right_px": 94,
+      "width_px": 30,
+      "center_x_px": 79.5
+    }
+  ]
+}

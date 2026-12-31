@@ -1,0 +1,479 @@
+{
+  "stage": "Stage 2 \u2014 5\u00b0 Rotation Deduction (72 angles)",
+  "angle_step_deg": 5,
+  "total_views_checked": 72,
+  "vessel_circularity": 1.0,
+  "vessel_span_count": 22,
+  "flower_tilts": [
+    {
+      "id": "flower_01_top_yellow",
+      "tilt_deg": 48.0,
+      "predicted_center_ellipse_ratio": 0.6691
+    },
+    {
+      "id": "flower_02_upper_right_burgundy",
+      "tilt_deg": 68.0,
+      "predicted_center_ellipse_ratio": 0.3746
+    },
+    {
+      "id": "flower_03_upper_left_pink",
+      "tilt_deg": 74.0,
+      "predicted_center_ellipse_ratio": 0.2756
+    },
+    {
+      "id": "flower_04_mid_right_red",
+      "tilt_deg": 78.0,
+      "predicted_center_ellipse_ratio": 0.2079
+    },
+    {
+      "id": "flower_05_mid_left_white",
+      "tilt_deg": 82.0,
+      "predicted_center_ellipse_ratio": 0.1392
+    },
+    {
+      "id": "flower_06_bottom_peach",
+      "tilt_deg": 76.0,
+      "predicted_center_ellipse_ratio": 0.2419
+    }
+  ],
+  "key_proof_angles": [
+    0,
+    45,
+    90
+  ],
+  "rotation_proof_image": "D:\\fb videos\\3d-python-script-from-images\\examples\\flower_vase\\pipeline_v5\\stage2\\rotation_proof_0_45_90.png",
+  "angles": [
+    {
+      "theta_deg": 0,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 5,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 10,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 15,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 20,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 25,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 30,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 35,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 40,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 45,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 50,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 55,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 60,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 65,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 70,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 75,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 80,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 85,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 90,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 95,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 100,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 105,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 110,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 115,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 120,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 125,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 130,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 135,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 140,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 145,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 150,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 155,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 160,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 165,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 170,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 175,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 180,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 185,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 190,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 195,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 200,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 205,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 210,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 215,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 220,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 225,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 230,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 235,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 240,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 245,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 250,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 255,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 260,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 265,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 270,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 275,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 280,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 285,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 290,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 295,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 300,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 305,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 310,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 315,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 320,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 325,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 330,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 335,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 340,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 345,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 350,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    },
+    {
+      "theta_deg": 355,
+      "vessel_max_radius_px": 43.5,
+      "vessel_mean_radius_px": 35.0,
+      "circularity_ratio": 1.0
+    }
+  ]
+}
