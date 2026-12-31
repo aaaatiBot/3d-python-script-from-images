@@ -59,41 +59,50 @@ def sample_flower_radial_valleys(
     tilt_y: float,
     target_color: np.ndarray,
     color_tol: float,
-    n_rays: int = 120,
+    n_rays: int = 180,
+    is_white: bool = False,
 ) -> tuple[list[float], list[float]]:
     """Measure REAL per-angle outer petal tip radius AND valley luminance directly from ref.png."""
     h, w = fg.shape
     lum = (0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]).astype(np.float32)
+    sat = (rgb.max(axis=2).astype(np.float32) - rgb.min(axis=2).astype(np.float32))
     radii = []
     valley_scores = []
 
     for i in range(n_rays):
         ang = 2.0 * math.pi * i / n_rays
         ca, sa = math.cos(ang), math.sin(ang)
-        # Walk outward along elliptical perspective ray to find real flower tip
         last_r = r_inner
         lum_samples = []
-        steps = int(max(8, (r_max - r_inner) * 2))
+        steps = int(max(12, (r_max - r_inner) * 2.5))
+        miss_streak = 0
         for s in range(steps + 1):
             r = r_inner + (r_max - r_inner) * (s / float(steps))
             px = int(round(cx + ca * r))
             py = int(round(cy + sa * r * tilt_y))
             if px < 0 or px >= w or py < 0 or py >= h:
                 break
-            if not fg[py, px]:
-                break
-            cdist = float(np.linalg.norm(rgb[py, px].astype(np.float32) - target_color))
-            if cdist <= color_tol:
+            if is_white:
+                # White/cream petals can match background luminance near the silhouette,
+                # so keep tracing inside a safe ellipse radius around the white flower!
+                hit = (r <= 23.0 and (fg[py, px] or (lum[py, px] > 180.0 and sat[py, px] < 38.0 and r <= 19.0)))
+            else:
+                if not fg[py, px]:
+                    break
+                cdist = float(np.linalg.norm(rgb[py, px].astype(np.float32) - target_color))
+                hit = (cdist <= color_tol)
+            if hit:
                 last_r = r
+                miss_streak = 0
                 lum_samples.append(lum[py, px])
             else:
-                # Allow crossing tiny shadow pixels inside petals
-                if s < steps * 0.45 and lum[py, px] < 95.0:
+                # Allow bridging 2-3 shadowed inner crevice pixels without stopping short
+                miss_streak += 1
+                if s < steps * 0.55 and miss_streak <= 3 and lum[py, px] < 130.0:
                     lum_samples.append(lum[py, px])
                 else:
                     break
         radii.append(last_r)
-        # Average luminance along ray — LOCAL MINIMA reveal real petal crevices!
         valley_scores.append(float(np.mean(lum_samples)) if lum_samples else 255.0)
 
     return radii, valley_scores
@@ -115,10 +124,10 @@ def plot_unique_flower_from_rays(
     ink=(14, 16, 22),
 ) -> None:
     n = len(radii)
-    # Smooth measured tip contour slightly (circular pad)
+    # Crisp 3-tap smooth preserves real individual petal scallops around the outer edge
     r_arr = np.array(radii, dtype=np.float32)
-    r_pad = np.concatenate([r_arr[-3:], r_arr, r_arr[:3]])
-    r_smooth = np.convolve(r_pad, np.array([0.08, 0.14, 0.18, 0.20, 0.18, 0.14, 0.08]), mode="valid")
+    r_pad = np.concatenate([r_arr[-1:], r_arr, r_arr[:1]])
+    r_smooth = np.convolve(r_pad, np.array([0.22, 0.56, 0.22]), mode="valid")
 
     # Find REAL local minima in valley_scores (actual dark gaps between THIS flower's petals!)
     v_arr = np.array(valley_scores, dtype=np.float32)
@@ -133,14 +142,20 @@ def plot_unique_flower_from_rays(
         if v_s[i] <= prev_v and v_s[i] <= next_v:
             if not valley_indices or (i - valley_indices[-1]) >= min_gap:
                 valley_indices.append(i)
-    if len(valley_indices) < 8:
-        valley_indices = list(range(0, n, max(1, n // 16)))
+    if len(valley_indices) < 10:
+        valley_indices = list(range(0, n, max(1, n // 20)))
 
-    # 1. Plot crisp outer white occlusion silhouette fitted to THIS flower's REAL rays
+    # 1. Plot crisp scalloped outer white occlusion silhouette:
+    #    each real valley gets a soft inward notch so EVERY flower reads as rounded Gerbera petals!
     outer_pts = []
+    vset = set(valley_indices)
     for i in range(n):
         ang = 2.0 * math.pi * i / n
-        r = max(c_rx * 1.35, float(r_smooth[i]))
+        r = max(c_rx * 1.40, float(r_smooth[i]))
+        if i in vset:
+            r *= 0.87
+        elif ((i - 1) % n in vset) or ((i + 1) % n in vset):
+            r *= 0.94
         outer_pts.append(((cx + math.cos(ang) * r) * scale, (cy + math.sin(ang) * r * tilt_y) * scale))
     draw.polygon(outer_pts, fill=(255, 255, 255))
     draw.line(outer_pts + [outer_pts[0]], fill=ink, width=stroke_w, joint="curve")
@@ -220,15 +235,15 @@ def run(ref_path: Path, out_dir: Path, scale: int = 5) -> None:
     # 2. Plot EACH of the 6 UNIQUE flowers directly from ray-cast pixel valleys in ref.png!
     # (name, cx, cy, r_in, r_max, tilt_y, c_rx, c_ry, center_fill_rgb, sample_color_rgb, color_tol)
     flowers = [
-        ("burgundy", 107.0, 40.5, 6.5, 29.0, 0.88, 6.8, 5.8, (52, 42, 34), np.array([105, 16, 48], np.float32), 165.0),
-        ("red",      101.5, 86.0, 6.5, 27.5, 0.90, 6.4, 5.4, (58, 44, 32), np.array([175, 24, 14], np.float32), 165.0),
-        ("yellow",    76.5, 14.5, 6.5, 30.0, 0.52, 8.4, 4.0, (16, 14, 16), np.array([242, 204, 18], np.float32), 165.0),
-        ("pink",      59.5, 53.0, 6.5, 29.5, 0.84, 7.4, 6.0, (16, 14, 16), np.array([232, 146, 182], np.float32), 155.0),
-        ("white",     68.0, 96.0, 6.0, 27.0, 0.92, 6.2, 5.6, (255, 255, 255), np.array([238, 234, 224], np.float32), 150.0),
-        ("peach",     73.5, 139.0, 6.5, 28.0, 0.80, 7.0, 5.4, (16, 14, 16), np.array([238, 182, 152], np.float32), 155.0),
+        ("burgundy", 107.0, 40.5, 6.5, 29.0, 0.88, 6.8, 5.8, (52, 42, 34), np.array([105, 16, 48], np.float32), 165.0, False),
+        ("red",      101.5, 86.0, 6.5, 27.5, 0.90, 6.4, 5.4, (58, 44, 32), np.array([175, 24, 14], np.float32), 165.0, False),
+        ("yellow",    76.5, 14.5, 6.5, 31.0, 0.52, 8.4, 4.0, (16, 14, 16), np.array([242, 204, 18], np.float32), 170.0, False),
+        ("pink",      59.5, 53.0, 6.5, 30.0, 0.84, 7.4, 6.0, (16, 14, 16), np.array([232, 146, 182], np.float32), 160.0, False),
+        ("white",     68.0, 96.0, 6.0, 29.0, 1.04, 6.2, 5.8, (255, 255, 255), np.array([238, 234, 224], np.float32), 150.0, True),
+        ("peach",     73.5, 139.0, 6.5, 28.5, 0.82, 7.0, 5.4, (16, 14, 16), np.array([238, 182, 152], np.float32), 160.0, False),
     ]
-    for name, cx, cy, r_in, r_max, ty, crx, cry, cfill, scol, ctol in flowers:
-        radii, vscores = sample_flower_radial_valleys(rgb, fg, cx, cy, r_in, r_max, ty, scol, ctol, n_rays=180)
+    for name, cx, cy, r_in, r_max, ty, crx, cry, cfill, scol, ctol, is_w in flowers:
+        radii, vscores = sample_flower_radial_valleys(rgb, fg, cx, cy, r_in, r_max, ty, scol, ctol, n_rays=180, is_white=is_w)
         plot_unique_flower_from_rays(draw, svg, cx, cy, scale, ty, crx, cry, cfill, radii, vscores, sw, ink)
 
     # 3. Silky-smooth exact pixel-sampled vase silhouette
