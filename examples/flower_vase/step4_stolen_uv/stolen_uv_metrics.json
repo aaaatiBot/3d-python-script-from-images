@@ -1,0 +1,7 @@
+{
+  "mean_delta_e_all": 2.27,
+  "overlap_fg_mean_delta_e": 2.16,
+  "pct_all_de_le_3": 90.84,
+  "pct_overlap_de_le_5": 92.05,
+  "mask_iou": 0.9199
+}
