@@ -53,11 +53,11 @@ STEM_COLOR_HEX = "#4C6629"
 STEM_RADIUS_START = 0.011
 STEM_RADIUS_END = 0.009
 
-# Base radial flower archetype dimensions (broad rounded obovate petals + low elliptical center)
-RADIAL_OUTER_RADIUS = 0.182
-CENTER_RADIUS_X = 0.044
-CENTER_RADIUS_Y = 0.036
-CENTER_HEIGHT = 0.011
+# Base radial flower archetype dimensions (thin overlapping petals + small tilted oval center)
+RADIAL_OUTER_RADIUS = 0.184
+CENTER_RADIUS_X = 0.031
+CENTER_RADIUS_Y = 0.023
+CENTER_HEIGHT = 0.007
 
 # 6 instances:
 # (name, head_xyz, rot_xyz_deg, scale, petal_tip_hex, petal_base_hex, center_hex, center_rim_hex, halo_hex, stem_base_xy)
@@ -65,12 +65,12 @@ RADIAL_INSTANCES = [
     (
         "Radial_01_TopYellow",
         (0.02, -0.02, 1.91),
-        (54.0, 5.0, -6.0),
+        (36.0, 4.0, -5.0),
         1.14,
-        "#FFE612",
-        "#E5BF0A",
-        "#1B100C",
-        "#5A3B12",
+        "#FFF04C",
+        "#D69404",
+        "#150B07",
+        "#4E2F0E",
         None,
         (0.02, 0.01),
     ),

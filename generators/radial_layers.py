@@ -1,8 +1,8 @@
 """Universal concentric multi-layer radial assembler (`radial_layers`).
 
-Combines broad, rounded, cupped/drooping Bezier blades (`bezier_petal_blade`) with
-a low flattened elliptical center disc (`ellipse_center`) across 2–3 overlapping tiers
-with per-ring tilt, arch, droop, length, width, overlap, and base-to-tip vertex color gradient.
+Builds natural, thin, slightly flat, overlapping soft-pointed/rounded Bezier blades
+(`bezier_petal_blade`) with a small tilted dark elliptical center (`ellipse_center`),
+subtle droop/cup posture, dark overlap crevices, and golden-base -> pale-tip gradient.
 """
 
 from __future__ import annotations
@@ -34,14 +34,14 @@ def _shade_hex(hex_color: str, factor: float) -> str:
 
 def build_layered_radial_flower(
     name: str,
-    outer_radius: float = 0.185,
-    center_radius_x: float = 0.042,
-    center_radius_y: float = 0.036,
-    center_height: float = 0.011,
-    petal_hex: str = "#F7CB10",
-    petal_base_hex: str | None = None,
-    center_hex: str = "#1B110D",
-    center_rim_hex: str | None = None,
+    outer_radius: float = 0.182,
+    center_radius_x: float = 0.030,
+    center_radius_y: float = 0.022,
+    center_height: float = 0.007,
+    petal_hex: str = "#FFE940",
+    petal_base_hex: str | None = "#D89A04",
+    center_hex: str = "#160C08",
+    center_rim_hex: str | None = "#4A2E0E",
     halo_hex: str | None = None,
     mat_petal=None,
     mat_center=None,
@@ -49,12 +49,12 @@ def build_layered_radial_flower(
     seed: int = 42,
     collection=None,
 ):
-    """Build a natural, 3-tier overlapping rounded-blade radial assembly facing +Z."""
+    """Build a thin, overlapping, multi-layer radial blossom facing +Z."""
     import bpy
     import bmesh
 
     rng = random.Random(seed)
-    base_hex = petal_base_hex if petal_base_hex else _shade_hex(petal_hex, 0.78)
+    base_hex = petal_base_hex if petal_base_hex else _shade_hex(petal_hex, 0.72)
     rim_hex = center_rim_hex if center_rim_hex else _shade_hex(center_hex, 1.85)
 
     tip_rgba = _hex_to_rgba_linear(petal_hex)
@@ -66,7 +66,7 @@ def build_layered_radial_flower(
     bm = bmesh.new()
     col_layer = bm.loops.layers.color.new("Col")
 
-    # Flattened perspective center disc
+    # Small flattened perspective elliptical center disc (~25-27% width)
     append_flattened_center_disc(
         bm=bm,
         color_layer=col_layer,
@@ -77,60 +77,57 @@ def build_layered_radial_flower(
         rim_rgba=rim_rgba,
         halo_rgba=halo_rgba,
         radial_segs=28,
-        rings=6,
+        rings=5,
         mat_core=1,
         mat_halo=2,
     )
 
-    # 3 overlapping concentric tiers:
-    #   Tier 0 (outer): long, broad, gently arching & drooping soft-tipped blades
-    #   Tier 1 (middle): slightly shorter, fuller, overlapping between outer blades
-    #   Tier 2 (inner collar): short, cupped upright ring framing the dark center disc
+    # 3 overlapping natural tiers (thinner, flatter, elongated, soft-pointed tips, drooping outer)
     tiers = [
         {
-            "count": 20,
-            "length": outer_radius * 0.80,
-            "width": outer_radius * 0.30,
-            "thickness": outer_radius * 0.022,
-            "cup_depth": outer_radius * 0.018,
-            "arch_height": outer_radius * 0.055,
-            "droop_drop": outer_radius * 0.095,
-            "tip_roundness": 0.92,
-            "tilt_deg": 4.0,
-            "offset_r": center_radius_x * 0.72,
+            "count": 21,
+            "length": outer_radius * 0.85,
+            "width": outer_radius * 0.215,
+            "thickness": outer_radius * 0.0085,
+            "cup_depth": outer_radius * 0.009,
+            "arch_height": outer_radius * 0.042,
+            "droop_drop": outer_radius * 0.115,
+            "tip_roundness": 0.74,
+            "tilt_deg": 2.0,
+            "offset_r": center_radius_x * 0.78,
             "offset_z": -0.004,
             "phase_deg": 0.0,
-            "base_darken": 0.86,
+            "base_darken": 0.62,
         },
         {
-            "count": 18,
-            "length": outer_radius * 0.68,
-            "width": outer_radius * 0.27,
-            "thickness": outer_radius * 0.020,
-            "cup_depth": outer_radius * 0.020,
-            "arch_height": outer_radius * 0.050,
-            "droop_drop": outer_radius * 0.045,
-            "tip_roundness": 0.90,
-            "tilt_deg": 13.0,
-            "offset_r": center_radius_x * 0.70,
-            "offset_z": 0.004,
-            "phase_deg": 9.5,
-            "base_darken": 0.92,
+            "count": 17,
+            "length": outer_radius * 0.73,
+            "width": outer_radius * 0.195,
+            "thickness": outer_radius * 0.0075,
+            "cup_depth": outer_radius * 0.011,
+            "arch_height": outer_radius * 0.038,
+            "droop_drop": outer_radius * 0.055,
+            "tip_roundness": 0.76,
+            "tilt_deg": 10.5,
+            "offset_r": center_radius_x * 0.75,
+            "offset_z": 0.0025,
+            "phase_deg": 9.0,
+            "base_darken": 0.78,
         },
         {
-            "count": 14,
-            "length": outer_radius * 0.34,
-            "width": outer_radius * 0.19,
-            "thickness": outer_radius * 0.018,
-            "cup_depth": outer_radius * 0.016,
-            "arch_height": outer_radius * 0.032,
-            "droop_drop": outer_radius * 0.006,
-            "tip_roundness": 0.88,
-            "tilt_deg": 28.0,
-            "offset_r": center_radius_x * 0.68,
-            "offset_z": 0.009,
-            "phase_deg": 14.0,
-            "base_darken": 0.76,
+            "count": 12,
+            "length": outer_radius * 0.30,
+            "width": outer_radius * 0.135,
+            "thickness": outer_radius * 0.0065,
+            "cup_depth": outer_radius * 0.009,
+            "arch_height": outer_radius * 0.022,
+            "droop_drop": outer_radius * 0.004,
+            "tip_roundness": 0.78,
+            "tilt_deg": 22.0,
+            "offset_r": center_radius_x * 0.72,
+            "offset_z": 0.0065,
+            "phase_deg": 15.0,
+            "base_darken": 0.56,
         },
     ]
 
@@ -139,11 +136,13 @@ def build_layered_radial_flower(
         phase = math.radians(tier["phase_deg"])
         t_base = tuple(base_rgba[k] * tier["base_darken"] if k < 3 else 1.0 for k in range(4))
         for k in range(cnt):
-            ang = phase + (2.0 * math.pi * k / cnt) + rng.uniform(-0.045, 0.045)
-            tilt = math.radians(tier["tilt_deg"] + rng.uniform(-3.0, 3.0))
-            length = tier["length"] * rng.uniform(0.93, 1.05)
-            width = tier["width"] * rng.uniform(0.93, 1.06)
-            droop = tier["droop_drop"] * rng.uniform(0.82, 1.22)
+            ang = phase + (2.0 * math.pi * k / cnt) + rng.uniform(-0.055, 0.055)
+            # Slightly stronger droop on the front/lower half (-Y) for natural bouquet gravity
+            front_droop_boost = 1.0 + 0.32 * max(0.0, -math.sin(ang))
+            tilt = math.radians(tier["tilt_deg"] + rng.uniform(-3.5, 3.5))
+            length = tier["length"] * rng.uniform(0.91, 1.07)
+            width = tier["width"] * rng.uniform(0.90, 1.08)
+            droop = tier["droop_drop"] * front_droop_boost * rng.uniform(0.85, 1.18)
             append_rounded_bezier_blade(
                 bm=bm,
                 color_layer=col_layer,
