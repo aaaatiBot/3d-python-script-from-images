@@ -1,0 +1,15 @@
+{
+  "vase_front_width": 0.4677,
+  "vase_side_width": 0.4677,
+  "vase_rotational_symmetry_error": 0.0,
+  "vase_symmetry_pass": true,
+  "vase_hollow_mouth": true,
+  "bouquet_width": 0.5912,
+  "bouquet_depth": 0.4125,
+  "bouquet_depth_width_ratio": 0.6978,
+  "bouquet_depth_pass": true,
+  "flower_count": 6,
+  "calyx_backs_present": true,
+  "stems_connected_into_mouth": true,
+  "pass": true
+}

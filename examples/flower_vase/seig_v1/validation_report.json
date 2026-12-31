@@ -1,0 +1,25 @@
+{
+  "gate_a_front_pixel_match": {
+    "pass": false,
+    "mask_iou": 0.82013,
+    "ssim": 0.72766,
+    "pct_pixels_delta_e_le_3": 51.704,
+    "mean_delta_e": 12.935
+  },
+  "gate_b_3d_consistency": {
+    "vase_front_width": 0.4677,
+    "vase_side_width": 0.4677,
+    "vase_rotational_symmetry_error": 0.0,
+    "vase_symmetry_pass": true,
+    "vase_hollow_mouth": true,
+    "bouquet_width": 0.5072,
+    "bouquet_depth": 0.4596,
+    "bouquet_depth_width_ratio": 0.9061,
+    "bouquet_depth_pass": true,
+    "flower_count": 6,
+    "calyx_backs_present": true,
+    "stems_connected_into_mouth": true,
+    "pass": true
+  },
+  "both_gates_pass": false
+}

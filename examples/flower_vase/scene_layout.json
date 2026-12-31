@@ -1,0 +1,91 @@
+{
+  "schema_version": "seig-1.0",
+  "asset_name": "flower_vase",
+  "reference_image": "examples/flower_vase/ref.png",
+  "reference_size_px": [142, 372],
+  "proportions": {
+    "vase_height_ratio": 0.56,
+    "bouquet_height_ratio": 0.44,
+    "vase_color_hex": "#CEC6B1",
+    "vase_interior_hex": "#2F2A22",
+    "stem_color_hex": "#455E22",
+    "calyx_color_hex": "#4D6828"
+  },
+  "occlusion_order_back_to_front": [
+    "flower_02_upper_right_burgundy",
+    "flower_04_mid_right_red",
+    "flower_01_top_yellow",
+    "flower_03_upper_left_pink",
+    "flower_05_mid_left_white",
+    "flower_06_bottom_peach"
+  ],
+  "flowers_2d_3d": [
+    {
+      "id": "flower_01_top_yellow",
+      "centroid_norm_xz": [0.545, 0.945],
+      "world_xyz": [0.025, -0.020, 1.88],
+      "rot_xyz_deg": [48.0, 5.0, -6.0],
+      "scale": 0.96,
+      "petal_hex": "#FFE618",
+      "petal_base_hex": "#DF9F08",
+      "center_hex": "#1B110C",
+      "center_rim_hex": "#5C3C14"
+    },
+    {
+      "id": "flower_02_upper_right_burgundy",
+      "centroid_norm_xz": [0.745, 0.875],
+      "world_xyz": [0.155, 0.085, 1.74],
+      "rot_xyz_deg": [68.0, -16.0, -20.0],
+      "scale": 0.88,
+      "petal_hex": "#7A0D32",
+      "petal_base_hex": "#45051B",
+      "center_hex": "#9DA030",
+      "center_rim_hex": "#5C5E18"
+    },
+    {
+      "id": "flower_03_upper_left_pink",
+      "centroid_norm_xz": [0.405, 0.840],
+      "world_xyz": [-0.075, -0.045, 1.67],
+      "rot_xyz_deg": [74.0, 12.0, 14.0],
+      "scale": 0.92,
+      "petal_hex": "#F5A6C8",
+      "petal_base_hex": "#D46E9A",
+      "center_hex": "#22110E",
+      "center_rim_hex": "#592B24"
+    },
+    {
+      "id": "flower_04_mid_right_red",
+      "centroid_norm_xz": [0.695, 0.765],
+      "world_xyz": [0.128, 0.055, 1.52],
+      "rot_xyz_deg": [78.0, -12.0, -16.0],
+      "scale": 0.88,
+      "petal_hex": "#C21409",
+      "petal_base_hex": "#750702",
+      "center_hex": "#3D2A14",
+      "center_rim_hex": "#725222"
+    },
+    {
+      "id": "flower_05_mid_left_white",
+      "centroid_norm_xz": [0.475, 0.730],
+      "world_xyz": [-0.025, -0.070, 1.46],
+      "rot_xyz_deg": [82.0, 8.0, 10.0],
+      "scale": 0.88,
+      "petal_hex": "#F3F0E8",
+      "petal_base_hex": "#D5CFC0",
+      "center_hex": "#B4AD42",
+      "center_rim_hex": "#7F7A28"
+    },
+    {
+      "id": "flower_06_bottom_peach",
+      "centroid_norm_xz": [0.485, 0.625],
+      "world_xyz": [-0.018, -0.092, 1.25],
+      "rot_xyz_deg": [76.0, 10.0, 12.0],
+      "scale": 0.90,
+      "petal_hex": "#F5C2A4",
+      "petal_base_hex": "#D6887E",
+      "center_hex": "#201110",
+      "center_rim_hex": "#663234",
+      "halo_hex": "#DC7F86"
+    }
+  ]
+}
